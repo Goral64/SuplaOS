@@ -1,27 +1,5 @@
 Package: suplaos
 Architecture: arm64
-Version: 0.13.0
-Priority: optional
-Section: admin
-Maintainer: Goral64 <goral64@gmail.com>
-Depends: docker.io, docker-cli, docker-compose, network-manager, wpasupplicant, dnsmasq-base, wireless-regdb, iw, avahi-daemon, cloud-guest-utils, e2fsprogs, ca-certificates, cifs-utils, nfs-common
-Recommends: gpiod
-Filename: pool/main/s/suplaos/suplaos_0.13.0_arm64.deb
-Size: 6225708
-MD5sum: c02c25d5bfd9b95bcf4d50eb46200f85
-SHA1: 40d31764e5e9c01f84fd9d17463c3a1a2da815c3
-SHA256: 6f1502f93796ed45db9a5b89d73287b7b2bb4e4a67a551b3c7faa00a3b8147e6
-SHA512: b8071b003bc2d041acc456381cce62c1f39b8a35f917e0d237057422adf732fc5ba93493ef8daa15ea080849fe89f5ce66d1fb5b552eb422741449ccf35e43c8
-Homepage: https://github.com/Goral64/SuplaOS
-Description: SuplaOS panel and add-ons
- Web panel and suplaos command of SuplaOS: your own Supla server with
- add-ons (Mosquitto, Zigbee2MQTT, zigbee2supla) on one device.
- .
- Part of the SuplaOS images, not meant for installing on an existing
- Debian system.
-
-Package: suplaos
-Architecture: arm64
 Version: 0.14.0
 Priority: optional
 Section: admin
@@ -100,6 +78,28 @@ MD5sum: 03a7b74b3a0e61c8715747fe874298bb
 SHA1: e2b792fc26ca7817311bf04f764058bbc6dba1a7
 SHA256: 0cfeb82b10ba0922dc13b62f78d969ac715bcc4d53fc7231278449b48e319b8d
 SHA512: dd053f2d95289a56a4098dee11ca6cf1b5651eee373bb26020eddd22faf544dfd66b88464e415649cfe7db890246c465a3786654efc773c32cd5ca73b4392cbf
+Homepage: https://github.com/Goral64/SuplaOS
+Description: SuplaOS panel and add-ons
+ Web panel and suplaos command of SuplaOS: your own Supla server with
+ add-ons (Mosquitto, Zigbee2MQTT, zigbee2supla) on one device.
+ .
+ Part of the SuplaOS images, not meant for installing on an existing
+ Debian system.
+
+Package: suplaos
+Architecture: arm64
+Version: 0.16.1
+Priority: optional
+Section: admin
+Maintainer: Goral64 <goral64@gmail.com>
+Depends: docker.io, docker-cli, docker-compose, network-manager, wpasupplicant, dnsmasq-base, wireless-regdb, iw, avahi-daemon, cloud-guest-utils, e2fsprogs, ca-certificates, cifs-utils, nfs-common
+Recommends: gpiod
+Filename: pool/main/s/suplaos/suplaos_0.16.1_arm64.deb
+Size: 6254380
+MD5sum: 0647e84d99238aa940d4b25f5a85b8f5
+SHA1: cdb90a8c23fe52f6d78b797403742337b1f91b66
+SHA256: 271fdd1b8ae426da199876afb95e35240696e6d3d0b134547bf0b822a2dea195
+SHA512: 83154be0c00a9902dc0e9fcfb14376a8c57cbe26d782a6edbfad40b4e3594b20a1f2009c234f46dc34a53ea979a055aba796db78dfc7cc5287b85d80ffd299b9
 Homepage: https://github.com/Goral64/SuplaOS
 Description: SuplaOS panel and add-ons
  Web panel and suplaos command of SuplaOS: your own Supla server with
