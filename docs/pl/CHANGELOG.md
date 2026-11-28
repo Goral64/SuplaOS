@@ -2,6 +2,13 @@
 
 [In English](../../CHANGELOG.md)
 
+## Niewydane
+
+- Przerwa w sieci (wyjęty kabel, brak DHCP) nie odtwarza już Supla Cloud,
+  supla-server i zigbee2supla, raz przy utracie adresu i drugi raz po jego
+  powrocie. Adres urządzenia w ustawieniach kontenerów zostaje taki jak był,
+  dopóki sieć nie wróci.
+
 ## 0.16.1
 
 - Nowa instalacja Supli zaczyna od MariaDB 12.2.2, bo na nowej bazie

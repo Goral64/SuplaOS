@@ -114,7 +114,8 @@ func (s *Stack) Plan() (*Plan, error) {
 	env.set("TZ", s.TZ)
 	// Address of the device for settings shown to clients, e.g. the MQTT
 	// broker in Supla Cloud.
-	env.set("SUPLAOS_IP", PrimaryIP())
+	ip := s.deviceIP()
+	env.set("SUPLAOS_IP", ip)
 	// Containers resolve <name>.local to the device with it (extra_hosts),
 	// there is no mDNS inside them.
 	host, _ := os.Hostname()
@@ -124,7 +125,7 @@ func (s *Stack) Plan() (*Plan, error) {
 	env.set("SUPLAOS_DOMAIN", domaincert.Domain(s.Root))
 	// The address shown to clients that check the certificate, e.g. of
 	// MQTT over TLS: the domain when its certificate is there.
-	tlsHost := PrimaryIP()
+	tlsHost := ip
 	if c, _ := domaincert.Load(s.Root, time.Now()); c != nil {
 		tlsHost = c.Domain
 	}
@@ -545,6 +546,31 @@ func quote(v string) string {
 		}
 	}
 	return v
+}
+
+// primaryIP is PrimaryIP, replaced in tests.
+var primaryIP = PrimaryIP
+
+// deviceIP is the address of the device for .env. Without a network (no
+// route: cable out, no DHCP) it stays the one .env has, the address it
+// usually gets back, so that a break in the network does not recreate the
+// containers using it, once when it goes and once when it is back.
+func (s *Stack) deviceIP() string {
+	ip := primaryIP()
+	if ip != "127.0.0.1" {
+		return ip
+	}
+	data, err := os.ReadFile(filepath.Join(s.Dir(), ".env"))
+	if err != nil {
+		return ip
+	}
+	kvs, _ := parseEnv(data)
+	for _, kv := range kvs {
+		if kv.Key == "SUPLAOS_IP" && kv.Value != "" {
+			return kv.Value
+		}
+	}
+	return ip
 }
 
 // parseEnv reads KEY=VALUE lines of a dotenv file.

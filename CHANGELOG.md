@@ -2,6 +2,13 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
+## Unreleased
+
+- A break in the network (cable out, no DHCP) no longer recreates Supla
+  Cloud, supla-server and zigbee2supla, once when the address goes and
+  once when it is back. The address of the device in the settings of the
+  containers stays as it was until there is a network again.
+
 ## 0.16.1
 
 - A new install of Supla starts with MariaDB 12.2.2, because a new

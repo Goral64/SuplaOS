@@ -741,6 +741,29 @@ func TestEnvChanged(t *testing.T) {
 	}
 }
 
+// Without a network the address in .env stays, so the containers using
+// it are not recreated; a new address replaces it.
+func TestDeviceIPWithoutNetwork(t *testing.T) {
+	s := newStack(t)
+	ip := "192.168.1.20"
+	primary := primaryIP
+	primaryIP = func() string { return ip }
+	t.Cleanup(func() { primaryIP = primary })
+	must(t, s.Install("mosquitto", nil))
+	must(t, s.Apply())
+	ip = "127.0.0.1"
+	if s.envChanged() {
+		t.Error("no network changes .env")
+	}
+	if got := readEnv(t, s, ".env")["SUPLAOS_IP"]; got != "192.168.1.20" {
+		t.Errorf("address: %q", got)
+	}
+	ip = "192.168.1.30"
+	if !s.envChanged() {
+		t.Error("new address not noticed")
+	}
+}
+
 // The containers resolve the domain set in the panel to the device, the
 // .local name without one.
 func TestDomainEnv(t *testing.T) {
