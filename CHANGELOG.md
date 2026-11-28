@@ -2,7 +2,7 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
-## Unreleased
+## 0.16.2
 
 - A break in the network (cable out, no DHCP) no longer recreates Supla
   Cloud, supla-server and zigbee2supla, once when the address goes and

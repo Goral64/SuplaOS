@@ -2,7 +2,7 @@
 
 [In English](../../CHANGELOG.md)
 
-## Niewydane
+## 0.16.2
 
 - Przerwa w sieci (wyjęty kabel, brak DHCP) nie odtwarza już Supla Cloud,
   supla-server i zigbee2supla, raz przy utracie adresu i drugi raz po jego
