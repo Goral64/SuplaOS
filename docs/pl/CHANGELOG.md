@@ -2,7 +2,7 @@
 
 [In English](../../CHANGELOG.md)
 
-## Niewydane
+## 0.16.1
 
 - Nowa instalacja Supli zaczyna od MariaDB 12.2.2, bo na nowej bazie
   z supla-docker v26.11 (12.3.3) migracje Supla Cloud nie przechodzą. Teraz

@@ -2,7 +2,7 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
-## Unreleased
+## 0.16.1
 
 - A new install of Supla starts with MariaDB 12.2.2, because a new
   database of supla-docker v26.11 (12.3.3) doesn't get through the
