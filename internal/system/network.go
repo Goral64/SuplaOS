@@ -3,9 +3,11 @@ package system
 import (
 	"errors"
 	"fmt"
+	"log"
 	"net"
 	"os/exec"
 	"strings"
+	"time"
 )
 
 // Network is the IPv4 setup of the wired connection.
@@ -144,4 +146,54 @@ func ApplyNetwork(n *Network) error {
 		return err
 	}
 	return run("nmcli", "connection", "up", conn)
+}
+
+// networkAddresses are the IPv4 addresses of the device in a network:
+// without link-local ones (169.254.x.x, no DHCP server answered) and that
+// of its hotspot.
+func networkAddresses() []string {
+	var out []string
+	for _, a := range Addresses() {
+		if ip := net.ParseIP(a); ip != nil && !ip.IsLinkLocalUnicast() && a != HotspotAddress {
+			out = append(out, a)
+		}
+	}
+	return out
+}
+
+// The console text when the device has had no address in a network for
+// networkWait: no DHCP server, and none set by hand yet.
+var (
+	networkIssueFile = "/etc/issue.d/suplaos-network.issue"
+	networkWait      = time.Minute
+)
+
+const networkIssue = "  No address from DHCP. To set one by hand, log in here and run:\n" +
+	"  sudo nmtui\n" +
+	"  A computer connected straight to this one opens the panel too.\n\n"
+
+// networkIssueText is the console text after the device has been without
+// an address since since (zero: it has one).
+func networkIssueText(since, now time.Time) string {
+	if since.IsZero() || now.Sub(since) < networkWait {
+		return ""
+	}
+	return networkIssue
+}
+
+// WatchNetwork tells on the console how to set an address when the device
+// has had none in a network for a while.
+func WatchNetwork() {
+	var since time.Time
+	for ; ; time.Sleep(15 * time.Second) {
+		now := time.Now()
+		if len(networkAddresses()) > 0 {
+			since = time.Time{}
+		} else if since.IsZero() {
+			since = now
+		}
+		if err := writeIssue(networkIssueFile, networkIssueText(since, now)); err != nil {
+			log.Printf("network: %v", err)
+		}
+	}
 }

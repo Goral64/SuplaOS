@@ -6,6 +6,7 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestHotspotPassword(t *testing.T) {
@@ -48,4 +49,14 @@ func TestHotspotIssue(t *testing.T) {
 		t.Error("not removed")
 	}
 	writeHotspotIssue("") // nothing to remove
+}
+
+func TestNetworkIssue(t *testing.T) {
+	now := time.Now()
+	if networkIssueText(time.Time{}, now) != "" || networkIssueText(now.Add(-30*time.Second), now) != "" {
+		t.Error("shown too early")
+	}
+	if !strings.Contains(networkIssueText(now.Add(-networkWait), now), "sudo nmtui") {
+		t.Error("not shown")
+	}
 }

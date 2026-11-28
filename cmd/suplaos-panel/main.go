@@ -50,6 +50,7 @@ func main() {
 		}
 	}()
 	go system.WatchHotspot(s.HotspotSettings)
+	go system.WatchNetwork()
 	handler := s.Handler()
 	go s.WatchProxies(tlsConfig, handler)
 	go s.ApplyPending()

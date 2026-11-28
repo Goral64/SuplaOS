@@ -2,6 +2,19 @@
 
 [In English](../../CHANGELOG.md)
 
+## Niewydane
+
+- Nowa instalacja Supli zaczyna od MariaDB 12.2.2, bo na nowej bazie
+  z supla-docker v26.11 (12.3.3) migracje Supla Cloud nie przechodzą. Teraz
+  zaraz po instalacji baza jest podnoszona do wersji z wydania, tak samo
+  jak przy aktualizacji, więc strona Aktualizacje nie pokazuje od razu
+  czekającej aktualizacji.
+- Sieć bez DHCP: urządzenie bierze adres 169.254.x.x i dalej pyta o DHCP.
+  Komputer podłączony kablem bezpośrednio otwiera panel, a adres ustawia
+  się ręcznie w System, Sieć. Ekran podłączony do urządzenia po minucie
+  bez adresu pokazuje podpowiedź (`sudo nmtui`), a urządzenie z Wi-Fi
+  tworzy wtedy także własną sieć.
+
 ## 0.16.0
 
 - Logowanie do panelu: złe hasła liczą się też ze wszystkich adresów

@@ -40,6 +40,14 @@ router. After the setup wizard this network has a password of the device,
 made at random: it's in System, Network (write it down) and on a screen
 connected to the device. The network can be turned off there too.
 
+A network without DHCP: the device then takes an address 169.254.x.x (and
+keeps asking DHCP). A computer connected straight to it with a cable gets
+such an address too and opens the panel, https://suplaos.local:8443 or the
+address from the screen; the address is set by hand in System, Network.
+Or log in on a screen connected to the device and run `sudo nmtui`, the
+screen shows this after a minute without an address. A device with Wi-Fi
+also makes its own network then, as above.
+
 SSH keys are added in System, Access. With a key added, SSH can be set
 there to let in only keys, without the password.
 
@@ -172,8 +180,9 @@ the Updates page and on the Supla page, or over SSH:
 The database is a part of it: when `.env.default` of the release has a
 higher version, the update raises it, after copying its directory with
 Supla stopped. An update of SuplaOS doesn't change the versions of Supla.
-A new install starts from the newest release with MariaDB 12.2.2, a newer
-database is then an update.
+A new install starts from the newest release with MariaDB 12.2.2 (a new
+database on 12.3.3 doesn't get through the migrations of Supla Cloud) and
+right after that raises it to the version of the release, like an update.
 
 Before the update the card lists what changes in `.env.default`. Settings
 of supla-docker that aren't among the options of the Supla page (e.g. a

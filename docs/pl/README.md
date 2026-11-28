@@ -39,6 +39,14 @@ urządzenie straci sieć, np. po zmianie hasła Wi-Fi w routerze. Po kreatorze
 ta sieć ma hasło tego urządzenia, losowe: jest w System, Sieć (zapisz je)
 i na ekranie podłączonym do urządzenia. Tam też można tę sieć wyłączyć.
 
+Sieć bez DHCP: urządzenie bierze wtedy adres 169.254.x.x (i dalej pyta
+o DHCP). Komputer podłączony do niego kablem bezpośrednio dostaje taki
+adres też i otwiera panel, https://suplaos.local:8443 albo adres z ekranu;
+adres ustawia się ręcznie w System, Sieć. Można też zalogować się na
+ekranie podłączonym do urządzenia i uruchomić `sudo nmtui`, ekran podpowie
+to po minucie bez adresu. Urządzenie z Wi-Fi tworzy wtedy również własną
+sieć, jak wyżej.
+
 Klucze SSH dodaje się w System, Dostęp. Gdy jest już klucz, można tam
 ustawić, żeby SSH wpuszczało tylko z kluczem, bez hasła.
 
@@ -169,8 +177,9 @@ stronie Supli, a przez SSH:
 Baza jest jej częścią: gdy `.env.default` wydania ma wyższą wersję,
 aktualizacja ją podnosi, po skopiowaniu jej katalogu przy zatrzymanej
 Supli. Aktualizacja SuplaOS nie zmienia wersji Supli. Nowa instalacja
-zaczyna od najnowszego wydania z MariaDB 12.2.2, nowsza baza jest wtedy
-aktualizacją.
+zaczyna od najnowszego wydania z MariaDB 12.2.2 (na nowej bazie 12.3.3
+migracje Supla Cloud nie przechodzą) i zaraz potem podnosi ją do wersji
+z wydania, tak jak aktualizacja.
 
 Przed aktualizacją karta pokazuje, co się zmienia w `.env.default`.
 Ustawienia supla-docker, których nie ma w opcjach strony Supli (np. ręczny

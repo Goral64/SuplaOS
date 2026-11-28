@@ -59,17 +59,20 @@ func TestCountryOf(t *testing.T) {
 
 func TestOnlineIn(t *testing.T) {
 	for _, c := range []struct {
-		rows string
-		want bool
+		rows      string
+		addressed bool
+		want      bool
 	}{
-		{"", false},
-		{"suplaos-hotspot:802-11-wireless:activated\nlo:loopback:activated\n", false},
-		{"Wired connection 1:802-3-ethernet:activated\n", true},
-		{"Dom:802-11-wireless:activating\n", true},
-		{"docker0:bridge:activated\n", false},
+		{"", true, false},
+		{"suplaos-hotspot:802-11-wireless:activated\nlo:loopback:activated\n", true, false},
+		{"Wired connection 1:802-3-ethernet:activated\n", true, true},
+		{"Wired connection 1:802-3-ethernet:activated\n", false, false},
+		{"Dom:802-11-wireless:activating\n", true, true},
+		{"Wired connection 1:802-3-ethernet:activating\n", false, false},
+		{"docker0:bridge:activated\n", true, false},
 	} {
-		if got := onlineIn(parseTerse(c.rows)); got != c.want {
-			t.Errorf("%q: %v", c.rows, got)
+		if got := onlineIn(parseTerse(c.rows), c.addressed); got != c.want {
+			t.Errorf("%q %v: %v", c.rows, c.addressed, got)
 		}
 	}
 }

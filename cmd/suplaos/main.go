@@ -376,6 +376,7 @@ func install(s *stack.Stack, args []string) error {
 	if err := s.Lock(); err != nil {
 		return err
 	}
+	fresh := s.State.Removed[id] == nil
 	if err := s.Install(id, set); err != nil {
 		return err
 	}
@@ -391,7 +392,17 @@ func install(s *stack.Stack, args []string) error {
 	if err := s.Up(); err != nil {
 		return err
 	}
-	return s.Verify(id)
+	if err := s.Verify(id); err != nil {
+		return err
+	}
+	if id == stack.SuplaID && fresh {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+		defer cancel()
+		if _, err := s.RaiseNewDatabase(ctx); err != nil {
+			fmt.Printf("The newer database is not installed (%v): suplaos update supla\n", err)
+		}
+	}
+	return nil
 }
 
 func remove(s *stack.Stack, args []string) error {

@@ -2,6 +2,19 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
+## Unreleased
+
+- A new install of Supla starts with MariaDB 12.2.2, because a new
+  database of supla-docker v26.11 (12.3.3) doesn't get through the
+  migrations of Supla Cloud. Right after the install the database is now
+  raised to the version of the release, the same way as an update, so the
+  Updates page doesn't show a waiting update at once.
+- Network without DHCP: the device takes an address 169.254.x.x and keeps
+  asking DHCP. A computer connected straight with a cable opens the panel
+  and the address is set by hand in System, Network. A screen connected to
+  the device shows a hint after a minute without an address (`sudo nmtui`),
+  and a device with Wi-Fi makes its own network then too.
+
 ## 0.16.0
 
 - Login to the panel: wrong passwords are also counted from all addresses

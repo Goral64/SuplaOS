@@ -96,19 +96,29 @@ func hotspotIssue(set HotspotSettings, password string) string {
 
 // writeHotspotIssue keeps the console text up to date.
 func writeHotspotIssue(text string) {
-	old, _ := os.ReadFile(hotspotIssueFile)
+	if err := writeIssue(hotspotIssueFile, text); err != nil {
+		log.Printf("hotspot: %v", err)
+	}
+}
+
+// writeIssue keeps a console text in /etc/issue.d up to date, none when
+// text is empty, and shows it on the console at once.
+func writeIssue(path, text string) error {
+	old, _ := os.ReadFile(path)
 	if string(old) == text {
-		return
+		return nil
 	}
 	var err error
 	if text == "" {
-		err = os.Remove(hotspotIssueFile)
-	} else if err = os.MkdirAll(filepath.Dir(hotspotIssueFile), 0o755); err == nil {
-		err = os.WriteFile(hotspotIssueFile, []byte(text), 0o644)
+		err = os.Remove(path)
+	} else if err = os.MkdirAll(filepath.Dir(path), 0o755); err == nil {
+		err = os.WriteFile(path, []byte(text), 0o644)
 	}
 	if err != nil && !errors.Is(err, os.ErrNotExist) {
-		log.Printf("hotspot: %v", err)
+		return err
 	}
+	exec.Command("agetty", "--reload").Run()
+	return nil
 }
 
 // How long the device waits for a network before the hotspot goes on, and
@@ -139,20 +149,22 @@ func HotspotSSID() string {
 }
 
 // online tells whether a cable or Wi-Fi connection other than the hotspot
-// is up or coming up.
+// is up or coming up, with an address in a network. Without a DHCP server
+// a connection keeps coming up with only a link-local address: the hotspot
+// is a way to set an address then.
 func online() bool {
 	rows, err := nmcliFields("-f", "NAME,TYPE,STATE", "connection", "show", "--active")
 	if err != nil {
 		return true // nothing to do while NetworkManager does not answer
 	}
-	return onlineIn(rows)
+	return onlineIn(rows, len(networkAddresses()) > 0)
 }
 
-func onlineIn(rows [][]string) bool {
+func onlineIn(rows [][]string, addressed bool) bool {
 	for _, r := range rows {
 		if len(r) == 3 && r[0] != HotspotConnection &&
 			(r[1] == "802-3-ethernet" || r[1] == "802-11-wireless") &&
-			(r[2] == "activated" || r[2] == "activating") {
+			(r[2] == "activated" || r[2] == "activating") && addressed {
 			return true
 		}
 	}

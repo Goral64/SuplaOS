@@ -53,6 +53,12 @@ tworzy własną, `SuplaOS-XXXX` z hasłem `suplaos-setup`. Połącz z nią
 telefon, panel otworzy się sam (albo otwórz https://192.168.4.1:8443),
 i wybierz tam swoje Wi-Fi.
 
+W sieci bez DHCP (wszystkie adresy ustawiane ręcznie): podłącz komputer
+kablem bezpośrednio do urządzenia i otwórz panel jak wyżej, urządzenie
+i komputer same wezmą adresy 169.254.x.x. Ustaw adres w System, Sieć,
+potem podłącz urządzenie do swojej sieci. Albo zaloguj się na ekranie
+podłączonym do urządzenia (użytkownik `supla`) i uruchom `sudo nmtui`.
+
 ## 5. Kreator
 
 Wybierasz język, strefę czasową i nazwę urządzenia. Od nazwy zależy adres

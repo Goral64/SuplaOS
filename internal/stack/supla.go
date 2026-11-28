@@ -146,6 +146,23 @@ func (s *Stack) UpgradeSupla(ctx context.Context, tag string) error {
 	})
 }
 
+// RaiseNewDatabase gives a Supla just installed the database of its
+// release, when that is higher than the one a new install works with: the
+// procedure of the update, right away, so that a new install does not
+// start with an update waiting. It tells whether it did.
+func (s *Stack) RaiseNewDatabase(ctx context.Context) (bool, error) {
+	u, err := s.CheckSupla(ctx)
+	if err != nil {
+		return false, err
+	}
+	p := s.State.Addons[SuplaID].Package
+	if u.State != SuplaAvailable || u.Images["supla-db"] == "" || p == nil || p.Tag != u.Release.Tag {
+		return false, nil
+	}
+	fmt.Fprintf(s.stdout(), "The release has a newer database (%s), it is installed now\n", u.Database.Release)
+	return true, s.UpgradeSupla(ctx, u.Release.Tag)
+}
+
 // newInstallPackage is the package of a new install of an add-on, nil for
 // that of the catalog; replaced in tests.
 var newInstallPackage = (*Stack).releasePackage

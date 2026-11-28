@@ -586,6 +586,7 @@ func (s *Server) installAddon(w http.ResponseWriter, r *http.Request) {
 		}
 		dropUnchanged(st, a, set)
 		j.Logf("Installing %s", id)
+		fresh := st.State.Removed[id] == nil
 		if err := st.Install(id, set); err != nil {
 			return err
 		}
@@ -596,6 +597,9 @@ func (s *Server) installAddon(w http.ResponseWriter, r *http.Request) {
 			s.checkImagesAfter(j)
 			return err
 		}
+		if id == stack.SuplaID && fresh {
+			raiseNewDatabase(st, j)
+		}
 		if req.Account != nil {
 			if err := req.Account.create(st, j); err != nil {
 				return err
@@ -605,6 +609,17 @@ func (s *Server) installAddon(w http.ResponseWriter, r *http.Request) {
 		s.summary(st, j, id, r.Host)
 		return nil
 	})
+}
+
+// raiseNewDatabase installs the newer database of the release of a Supla
+// just installed; when that fails, Supla works on the one it has and the
+// update waits on the Updates page as before.
+func raiseNewDatabase(st *stack.Stack, j *Job) {
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	if _, err := st.RaiseNewDatabase(ctx); err != nil {
+		j.Logf("The newer database is not installed (%v), it waits on the Updates page", err)
+	}
 }
 
 func (s *Server) configAddon(w http.ResponseWriter, r *http.Request) {

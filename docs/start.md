@@ -54,6 +54,13 @@ makes its own, `SuplaOS-XXXX` with the password `suplaos-setup`. Connect a
 phone to it, the panel opens by itself (or open https://192.168.4.1:8443),
 and choose your Wi-Fi there.
 
+No DHCP in the network (all addresses set by hand): connect a computer
+straight to the device with a cable and open the panel as above, the
+device and the computer take addresses 169.254.x.x by themselves. Set the
+address in System, Network, then connect the device to your network. Or
+log in on a screen connected to the device (user `supla`) and run
+`sudo nmtui`.
+
 ## 5. Setup wizard
 
 You choose the language, time zone and name of the device. The address of
