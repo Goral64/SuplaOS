@@ -7,7 +7,8 @@
 - New add-on Supla Device for Linux: own Supla devices, each one a YAML
   file of supla-device-linux, with channels fed by commands, files, MQTT or
   HTTP. With Supla and Mosquitto on the device it connects to them by
-  itself. The image is built by SuplaOS from the releases of supla-device.
+  itself. The devices are added, edited and removed on the add-on page,
+  which also shows the GUID and the last state of each one. The image is built by SuplaOS from the releases of supla-device.
 
 ## 0.17.0
 

@@ -658,5 +658,24 @@
     "help": "Po włączeniu do panelu da się zalogować z każdego miejsca, z którego przekierowano jego port: zmień domyślne hasło i użyj długiego. Do dodatku logujesz się przez panel, więc panel też musi być włączony. Żądanie liczy się jako z internetu także wtedy, gdy tak podaje pośrednik w sieci lokalnej (np. tunel Cloudflare).",
     "offConfirm": "Łączysz się z internetu: panel od razu przestanie odpowiadać i włączyć go znów da się tylko z sieci lokalnej. Wyłączyć?",
     "turnOff": "Wyłącz"
+  },
+  "sd4l": {
+    "title": "Urządzenia",
+    "intro": "Każde urządzenie to plik YAML dla supla-device-linux i rejestruje się w Supli jako osobne urządzenie. Zapis restartuje dodatek, a z nim wszystkie jego urządzenia.",
+    "refresh": "Odśwież",
+    "none": "Nie ma jeszcze urządzeń.",
+    "invalid": "Błędny plik",
+    "channels": "kanały: {n}",
+    "edit": "Edytuj",
+    "remove": "Usuń",
+    "confirmRemove": "Usunąć urządzenie {name}? Jego plik i GUID zostaną skasowane, a urządzenie w Supla Cloud zostaje i trzeba je usunąć tam ręcznie.",
+    "newName": "Nazwa pliku nowego urządzenia",
+    "add": "Dodaj urządzenie",
+    "newFile": "Nowy plik {name}.yaml",
+    "vars": "Z ustawień dodatku:",
+    "help": "Polecenia działają w kontenerze, własne skrypty idą do /data/scripts. Kanały dopisuj tylko na końcu listy.",
+    "save": "Zapisz i zrestartuj",
+    "channelsChanged": "Supla odrzuci to urządzenie: {error}. Trzeba by je usunąć w Supla Cloud i zarejestrować od nowa, tracąc historię. Zapisać mimo to?",
+    "saveAnyway": "Zapisz mimo to"
   }
 }

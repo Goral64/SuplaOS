@@ -658,5 +658,24 @@
     "help": "Turned on, the panel lets you log in from anywhere where its port is forwarded: change the default password and use a long one. An add-on is logged in to through the panel, so it needs the panel turned on too. A request counts as from the internet also when a proxy in the local network (e.g. a Cloudflare Tunnel) says so.",
     "offConfirm": "You are connected from the internet: the panel stops answering at once and can be turned on again only from the local network. Turn it off?",
     "turnOff": "Turn off"
+  },
+  "sd4l": {
+    "title": "Devices",
+    "intro": "Each device is a YAML file of supla-device-linux and registers in Supla as a separate device. Saving restarts the add-on, and with it all its devices.",
+    "refresh": "Refresh",
+    "none": "No devices yet.",
+    "invalid": "Invalid file",
+    "channels": "{n} channels",
+    "edit": "Edit",
+    "remove": "Remove",
+    "confirmRemove": "Remove the device {name}? Its file and its GUID are deleted, the device in Supla Cloud stays and has to be removed there by hand.",
+    "newName": "Name of a new device file",
+    "add": "Add device",
+    "newFile": "New file {name}.yaml",
+    "vars": "From the settings of the add-on:",
+    "help": "Commands run in the container, own scripts go to /data/scripts. Add channels at the end of the list only.",
+    "save": "Save and restart",
+    "channelsChanged": "Supla will refuse this device: {error}. It would have to be removed in Supla Cloud and registered again, with its history lost. Save anyway?",
+    "saveAnyway": "Save anyway"
   }
 }

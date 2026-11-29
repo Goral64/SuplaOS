@@ -1,6 +1,16 @@
 {
   "_comment": "Polish versions of the error messages of the panel, by the format string in the Go code ({0}, {1}... are its verbs in order). Messages under technical stay in English.",
   "messages": {
+    "the device name has to be 1 to 32 small letters, digits, - or _, not %q": "nazwa urządzenia musi mieć od 1 do 32 małych liter, cyfr, - albo _, a nie {0}",
+    "no device %s": "nie ma urządzenia {0}",
+    "there is a device %s already": "urządzenie {0} już jest",
+    "YAML: %w": "YAML: {0}",
+    "the file needs supla: with server: and mail:": "plik musi mieć supla: z server: i mail:",
+    "the file needs at least one channel in channels:": "plik musi mieć co najmniej jeden kanał w channels:",
+    "leave out state_files_path: the add-on keeps the state of each device itself": "usuń state_files_path: dodatek sam trzyma stan każdego urządzenia",
+    "channel %d has no type": "kanał {0} nie ma typu",
+    "channels removed (%d instead of %d)": "usunięte kanały ({0} zamiast {1})",
+    "channel %d is %s instead of %s": "kanał {0} to {1} zamiast {2}",
     "%q is not an e-mail address": "{0} nie jest adresem e-mail",
     "unknown DNS provider %q": "nieznany dostawca DNS {0}",
     "%s: %s is required": "{0}: {1} jest wymagane",

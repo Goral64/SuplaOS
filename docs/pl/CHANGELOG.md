@@ -7,7 +7,8 @@
 - Nowy dodatek Supla Device for Linux: własne urządzenia Supli, każde jako
   plik YAML dla supla-device-linux, z kanałami zasilanymi przez polecenia,
   pliki, MQTT albo HTTP. Gdy na urządzeniu są Supla i Mosquitto, łączy się
-  z nimi sam. Obraz buduje SuplaOS z wydań supla-device.
+  z nimi sam. Urządzenia dodaje się, edytuje i usuwa na stronie dodatku,
+  która pokazuje też GUID i ostatni stan każdego z nich. Obraz buduje SuplaOS z wydań supla-device.
 
 ## 0.17.0
 

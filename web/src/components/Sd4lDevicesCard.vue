@@ -1,0 +1,153 @@
+<script setup>
+import { onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { api, ApiError } from '../api'
+import { ask } from './dialog'
+import { runJob } from './jobs'
+
+// Devices of the sd4l add-on: one YAML file of supla-device-linux each.
+const emit = defineEmits(['saved'])
+const { t } = useI18n()
+const devices = ref(null)
+const template = ref('')
+const error = ref('')
+// The device in the editor: {name, yaml, create}.
+const editing = ref(null)
+const newName = ref('')
+const busy = ref(false)
+const vars = ['SUPLA_SERVER', 'SUPLA_EMAIL', 'SUPLA_SECURITY_LEVEL', 'MQTT_HOST', 'MQTT_PORT', 'MQTT_USERNAME', 'MQTT_PASSWORD', 'SUPLAOS_HOSTNAME']
+
+async function load() {
+  try {
+    const view = await api('GET', '/sd4l/devices')
+    devices.value = view.devices
+    template.value = view.template
+    error.value = ''
+  } catch (e) {
+    error.value = e.message
+  }
+}
+onMounted(load)
+
+async function edit(name) {
+  error.value = ''
+  try {
+    const d = await api('GET', `/sd4l/devices/${name}`)
+    editing.value = { name, yaml: d.yaml, create: false }
+  } catch (e) {
+    error.value = e.message
+  }
+}
+
+function add() {
+  const name = newName.value.trim()
+  if (!name) return
+  editing.value = { name, yaml: template.value, create: true }
+  newName.value = ''
+}
+
+async function save(force = false) {
+  const e = editing.value
+  busy.value = true
+  error.value = ''
+  try {
+    const job = await runJob('PUT', `/sd4l/devices/${e.name}`, { yaml: e.yaml, create: e.create, force })
+    if (job?.state === 'failed') {
+      error.value = job.error
+    } else {
+      editing.value = null
+      emit('saved')
+    }
+    await load()
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 409 && err.data?.channels && !force) {
+      busy.value = false
+      if (await ask(t('sd4l.channelsChanged', { error: err.message }), { ok: t('sd4l.saveAnyway'), danger: true })) {
+        return save(true)
+      }
+      return
+    }
+    error.value = err.message
+  } finally {
+    busy.value = false
+  }
+}
+
+async function remove(d) {
+  if (!(await ask(t('sd4l.confirmRemove', { name: d.title || d.name }), { ok: t('sd4l.remove'), danger: true }))) return
+  error.value = ''
+  try {
+    const job = await runJob('DELETE', `/sd4l/devices/${d.name}`)
+    if (job?.state === 'failed') error.value = job.error
+    if (editing.value?.name === d.name) editing.value = null
+    await load()
+  } catch (e) {
+    error.value = e.message
+  }
+}
+</script>
+
+<template>
+  <div class="card">
+    <div class="row">
+      <h2 style="margin: 0">{{ $t('sd4l.title') }}</h2>
+      <span class="spacer"></span>
+      <button type="button" class="link" @click="load">{{ $t('sd4l.refresh') }}</button>
+    </div>
+    <p class="muted">{{ $t('sd4l.intro') }}</p>
+    <div v-if="error" class="alert error">{{ error }}</div>
+
+    <p v-if="devices && !devices.length" class="muted">{{ $t('sd4l.none') }}</p>
+    <div v-for="d in devices" :key="d.name" class="device">
+      <div class="row">
+        <strong>{{ d.title || d.name }}</strong>
+        <code class="small">{{ d.name }}.yaml</code>
+        <span v-if="d.error" class="badge bad">{{ $t('sd4l.invalid') }}</span>
+        <span v-else class="muted small">{{ $t('sd4l.channels', { n: d.channels }) }}</span>
+        <span class="spacer"></span>
+        <span class="actions">
+          <button type="button" :disabled="busy" @click="edit(d.name)">{{ $t('sd4l.edit') }}</button>
+          <button type="button" class="danger" :disabled="busy" @click="remove(d)">{{ $t('sd4l.remove') }}</button>
+        </span>
+      </div>
+      <div v-if="d.error" class="small error-text">{{ d.error }}</div>
+      <div v-if="d.guid" class="muted small">GUID <code>{{ d.guid }}</code></div>
+      <ul v-if="d.state?.length" class="state small">
+        <li v-for="(l, i) in d.state" :key="i">{{ l }}</li>
+      </ul>
+    </div>
+
+    <form v-if="editing" class="mt" @submit.prevent="save()">
+      <div class="field">
+        <label for="sd4l-yaml">{{ editing.create ? $t('sd4l.newFile', { name: editing.name }) : `${editing.name}.yaml` }}</label>
+        <textarea id="sd4l-yaml" v-model="editing.yaml" rows="22" spellcheck="false"></textarea>
+        <div class="help">
+          {{ $t('sd4l.vars') }} <code v-for="v in vars" :key="v" class="var">{{ '${' + v + '}' }}</code><br>
+          {{ $t('sd4l.help') }}
+        </div>
+      </div>
+      <div class="row">
+        <button class="primary" :disabled="busy">{{ $t('sd4l.save') }}</button>
+        <button type="button" :disabled="busy" @click="editing = null">{{ $t('common.cancel') }}</button>
+      </div>
+    </form>
+
+    <form v-else class="row mt" style="align-items: flex-end" @submit.prevent="add">
+      <div class="field" style="flex: 1; min-width: 200px; margin: 0">
+        <label for="sd4l-name">{{ $t('sd4l.newName') }}</label>
+        <input id="sd4l-name" v-model="newName" pattern="[a-z0-9][a-z0-9_\-]{0,31}" required autocomplete="off" placeholder="garage">
+      </div>
+      <button class="primary">{{ $t('sd4l.add') }}</button>
+    </form>
+  </div>
+</template>
+
+<style scoped>
+.device { padding: .6rem 0; border-bottom: 1px solid var(--border); }
+.device code { word-break: break-all; }
+.state { margin: .3rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+.error-text { color: var(--danger); }
+.var { margin-right: .3rem; }
+.actions { display: flex; gap: .5rem; }
+textarea { white-space: pre; word-break: normal; overflow-wrap: normal; overflow-x: auto; }
+</style>

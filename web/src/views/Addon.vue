@@ -16,6 +16,7 @@ import OwnConfigCard from '../components/OwnConfigCard.vue'
 import SuplaDevicesCard from '../components/SuplaDevicesCard.vue'
 import CloudRegistrationCard from '../components/CloudRegistrationCard.vue'
 import AccountLimitsCard from '../components/AccountLimitsCard.vue'
+import Sd4lDevicesCard from '../components/Sd4lDevicesCard.vue'
 
 const props = defineProps({ id: String })
 const router = useRouter()
@@ -295,6 +296,8 @@ const webURL = (a) => a.web.url
 
       <MigrationCard v-if="addon.id === 'supla' && suplaRunning" />
       <OwnConfigCard v-if="addon.id === 'supla' && addon.installed" id="supla" @saved="load" />
+
+      <Sd4lDevicesCard v-if="addon.id === 'sd4l' && addon.installed" @saved="load" />
 
       <div v-if="showAccount" class="card">
         <h2>{{ $t('addon.account') }}</h2>
