@@ -2,9 +2,11 @@ package panel
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
+	"os"
 	"sync"
 	"time"
 
@@ -13,7 +15,8 @@ import (
 
 // Newer images of the add-ons are looked for every few hours, with the
 // update check and after installing and updating add-ons; the result is
-// kept in memory.
+// kept in memory and in Config.Checks, so that a restart of the panel
+// doesn't forget it.
 const imagesInterval = 6 * time.Hour
 
 type imageState struct {
@@ -38,8 +41,53 @@ func (s *Server) checkImages() error {
 		s.images.mu.Lock()
 		s.images.images, s.images.checked = images, time.Now()
 		s.images.mu.Unlock()
+		s.saveChecks()
 	}
 	return err
+}
+
+// savedChecks is what Config.Checks holds.
+type savedChecks struct {
+	Images   map[string]stack.Image `json:"images"`
+	Checked  time.Time              `json:"checked"`
+	Supla    *stack.SuplaUpdate     `json:"supla"`
+	SuplaErr string                 `json:"suplaErr"`
+}
+
+func (s *Server) loadChecks() {
+	if s.cfg.Checks == "" {
+		return
+	}
+	data, err := os.ReadFile(s.cfg.Checks)
+	if err != nil {
+		return
+	}
+	var c savedChecks
+	if err := json.Unmarshal(data, &c); err != nil {
+		log.Printf("%s: %v", s.cfg.Checks, err)
+		return
+	}
+	s.images.mu.Lock()
+	defer s.images.mu.Unlock()
+	s.images.images, s.images.checked, s.images.supla, s.images.suplaErr = c.Images, c.Checked, c.Supla, c.SuplaErr
+}
+
+func (s *Server) saveChecks() {
+	if s.cfg.Checks == "" {
+		return
+	}
+	s.images.mu.Lock()
+	data, err := json.Marshal(savedChecks{s.images.images, s.images.checked, s.images.supla, s.images.suplaErr})
+	s.images.mu.Unlock()
+	if err == nil {
+		tmp := s.cfg.Checks + ".new"
+		if err = os.WriteFile(tmp, data, 0o600); err == nil {
+			err = os.Rename(tmp, s.cfg.Checks)
+		}
+	}
+	if err != nil {
+		log.Printf("%s: %v", s.cfg.Checks, err)
+	}
 }
 
 // checkSupla looks for a release of supla-docker: only that is an update
@@ -55,8 +103,9 @@ func (s *Server) checkSupla(ctx context.Context, st *stack.Stack) {
 		}
 	}
 	s.images.mu.Lock()
-	defer s.images.mu.Unlock()
 	s.images.supla, s.images.suplaErr = u, msg
+	s.images.mu.Unlock()
+	s.saveChecks()
 }
 
 // suplaUpdateState is the update state of the Supla add-on.

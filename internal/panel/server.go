@@ -29,6 +29,9 @@ type Config struct {
 	Settings string
 	// Sessions keeps the login sessions across restarts; empty: memory only.
 	Sessions string
+	// Checks keeps the last check of images and of Supla across restarts
+	// (an update of SuplaOS restarts the panel); empty: memory only.
+	Checks string
 	// Web is the built web interface.
 	Web fs.FS
 }
@@ -72,6 +75,7 @@ func New(cfg Config) *Server {
 	s := &Server{cfg: cfg, acme: acme.New(cfg.Root)}
 	s.acme.Interfaces = s.webInterfaces
 	s.sessions.load(cfg.Sessions)
+	s.loadChecks()
 	if data, err := os.ReadFile(cfg.Settings); err == nil {
 		if err := yaml.Unmarshal(data, &s.settings); err != nil {
 			log.Printf("%s: %v", cfg.Settings, err)

@@ -25,6 +25,7 @@ func main() {
 	redirect := flag.String("redirect", ":80", "HTTP address redirecting to HTTPS, empty: none")
 	settings := flag.String("settings", "/etc/suplaos/panel.yaml", "panel settings file")
 	sessions := flag.String("sessions", "/var/lib/suplaos/panel-sessions.json", "login sessions file")
+	checks := flag.String("checks", "/var/lib/suplaos/panel-checks.json", "last check of updates file")
 	flag.Parse()
 	log.SetFlags(0)
 
@@ -33,6 +34,7 @@ func main() {
 		Addons:   getenv("SUPLAOS_ADDONS", "/usr/share/suplaos/addons"),
 		Settings: *settings,
 		Sessions: *sessions,
+		Checks:   *checks,
 		Web:      web.Files(),
 	})
 	tlsConfig, err := s.TLSConfig()

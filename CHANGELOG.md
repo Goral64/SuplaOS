@@ -2,6 +2,12 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
+## Unreleased
+
+- After an update of SuplaOS the panel remembers the last check for an
+  update of Supla and for newer images of the add-ons, instead of showing
+  them as not checked yet.
+
 ## 0.18.0
 
 - New add-on Supla Device for Linux: own Supla devices, each one a YAML

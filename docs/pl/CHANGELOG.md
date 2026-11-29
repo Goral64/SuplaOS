@@ -2,6 +2,12 @@
 
 [In English](../../CHANGELOG.md)
 
+## Unreleased
+
+- Po aktualizacji SuplaOS panel pamięta ostatnie sprawdzenie aktualizacji
+  Supli i nowszych obrazów dodatków, zamiast pokazywać je jako jeszcze
+  niesprawdzone.
+
 ## 0.18.0
 
 - Nowy dodatek Supla Device for Linux: własne urządzenia Supli, każde jako
