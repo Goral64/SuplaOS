@@ -2,7 +2,7 @@
 
 [In English](../../CHANGELOG.md)
 
-## Unreleased
+## 0.18.1
 
 - Po aktualizacji SuplaOS panel pamięta ostatnie sprawdzenie aktualizacji
   Supli i nowszych obrazów dodatków, zamiast pokazywać je jako jeszcze

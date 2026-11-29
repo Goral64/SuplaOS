@@ -2,7 +2,7 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
-## Unreleased
+## 0.18.1
 
 - After an update of SuplaOS the panel remembers the last check for an
   update of Supla and for newer images of the add-ons, instead of showing
