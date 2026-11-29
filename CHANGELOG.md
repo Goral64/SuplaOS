@@ -2,17 +2,18 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
-## Unreleased
+## 0.18.0
 
 - New add-on Supla Device for Linux: own Supla devices, each one a YAML
-  file of supla-device-linux, with channels fed by commands, files, MQTT or
-  HTTP. With Supla and Mosquitto on the device it connects to them by
-  itself. The devices are added, edited and removed on the add-on page,
-  in a form or as YAML, and the page also shows the GUID and the last
-  state of each one. Check by a channel runs its source in the add-on and
-  shows the values the device would read. Each channel keeps its number,
-  so removing one doesn't move the others. How to set it up:
-  [Supla Device for Linux](docs/sd4l.md). The image is built by SuplaOS from the releases of supla-device.
+  file of supla-device-linux, with channels fed by commands, files, MQTT
+  or HTTP. With Supla and Mosquitto on the device it connects to them by
+  itself. The devices are added, edited and removed on the add-on page, in
+  a form or as YAML, and the page also shows the GUID and the last state
+  of each one. Check by a channel runs its source in the add-on and shows
+  the values the device would read. Each channel keeps its number, so
+  removing one doesn't move the others. How to set it up: [Supla Device
+  for Linux](docs/sd4l.md). The image is built by SuplaOS from the
+  releases of supla-device.
 
 ## 0.17.0
 
