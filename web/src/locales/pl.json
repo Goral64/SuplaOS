@@ -26,7 +26,8 @@
     "title": "Logowanie",
     "password": "Hasło",
     "submit": "Zaloguj",
-    "hint": "Użytkownik {user}. Świeży system ma hasło {password}."
+    "hint": "Użytkownik {user}. Świeży system ma hasło {password}.",
+    "forgot": "Nie pamiętasz hasła? Raspberry Pi: wgraj na kartę, na partycję startową, pusty plik reset-password. Komputer albo maszyna wirtualna: wybierz w menu startowym „SuplaOS: reset the password”. Po starcie hasło znowu brzmi supla."
   },
   "password": {
     "title": "Zmiana hasła",

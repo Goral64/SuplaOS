@@ -5,7 +5,7 @@ if [ "$1" = configure ]; then
   systemctl daemon-reload 2>/dev/null || true
   # suplaos-firstboot is enabled by the image build only: on another system
   # it would regenerate the SSH host keys and grow the root partition.
-  systemctl enable suplaos-panel.service >/dev/null 2>&1 || true
+  systemctl enable suplaos-panel.service suplaos-reset-password.service >/dev/null 2>&1 || true
   # The panel is on HTTPS port 8443, port 80 only redirects. The avahi
   # service is written here so that older devices get the new port too;
   # /etc/issue belongs to base-files, SuplaOS changes it in the image.
@@ -38,6 +38,13 @@ EOS
     if [ "$owner" != 0:0 ]; then
       find /srv/suplaos/backups -maxdepth 1 -user 0 -exec chown "$owner" {} + || true
     fi
+  fi
+  # The GRUB menu of x86-64 images has the password reset entry, and is
+  # shown long enough to pick it. The image build runs update-grub itself.
+  if [ -f /etc/suplaos-release ] && [ -f /etc/default/grub ] && [ -d /run/systemd/system ] &&
+    command -v update-grub >/dev/null 2>&1; then
+    sed -i 's/^GRUB_TIMEOUT=1$/GRUB_TIMEOUT=3/' /etc/default/grub
+    update-grub >/dev/null 2>&1 || true
   fi
   # On a running system (not while the image is built) use the new panel.
   if [ -d /run/systemd/system ]; then

@@ -71,5 +71,6 @@ async function submit() {
       <button class="primary" :disabled="busy">{{ $t('login.submit') }}</button>
     </form>
     <p class="muted small mt">{{ $t('login.hint', { user: session.user, password: 'supla' }) }}</p>
+    <p class="muted small">{{ $t('login.forgot') }}</p>
   </div>
 </template>

@@ -51,6 +51,13 @@ also makes its own network then, as above.
 SSH keys are added in System, Access. With a key added, SSH can be set
 there to let in only keys, without the password.
 
+Forgot the password? On a Raspberry Pi put the card in a computer and make
+an empty file `reset-password` on its boot partition (the one Windows
+shows). On a PC or a virtual machine choose "SuplaOS: reset the password"
+in the boot menu. After the start the password is `supla` again and the
+panel asks for a new one, the same as on a fresh system. Add-ons, their
+data and SSH keys stay as they were.
+
 The browser warns about the certificate at first, because the device makes
 its own. Accept it, or better install the CA certificate of the device once
 (System, Access in the panel, [how](docs/certificate.md)). Plain HTTP isn't

@@ -50,6 +50,13 @@ sieć, jak wyżej.
 Klucze SSH dodaje się w System, Dostęp. Gdy jest już klucz, można tam
 ustawić, żeby SSH wpuszczało tylko z kluczem, bez hasła.
 
+Nie pamiętasz hasła? Przy Raspberry Pi włóż kartę do komputera i utwórz
+na jej partycji startowej (tej, którą widzi Windows) pusty plik
+`reset-password`. Na komputerze albo maszynie wirtualnej wybierz w menu
+startowym „SuplaOS: reset the password”. Po starcie hasło znowu brzmi
+`supla` i panel poprosi o nowe, jak w świeżym systemie. Dodatki, ich dane
+i klucze SSH zostają bez zmian.
+
 Przeglądarka na początku ostrzeże przed certyfikatem, bo urządzenie tworzy
 własny. Zaakceptuj go albo lepiej raz zainstaluj certyfikat CA urządzenia
 (System, Dostęp w panelu, [jak](certificate.md)). Zwykłe HTTP nie jest

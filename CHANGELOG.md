@@ -2,6 +2,15 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
+## Unreleased
+
+- Forgotten password: on a Raspberry Pi an empty file `reset-password` on
+  the boot partition of the card, on a PC or a virtual machine the boot
+  menu entry "SuplaOS: reset the password" sets the password back to
+  `supla`. The panel then asks for a new one, as on a fresh system. The
+  boot menu of x86-64 shows for 3 seconds instead of 1. The login page
+  says how to do it.
+
 ## 0.16.2
 
 - A break in the network (cable out, no DHCP) no longer recreates Supla

@@ -2,6 +2,15 @@
 
 [In English](../../CHANGELOG.md)
 
+## Niewydane
+
+- Zapomniane hasło: na Raspberry Pi pusty plik `reset-password` na
+  partycji startowej karty, na komputerze albo maszynie wirtualnej wpis
+  „SuplaOS: reset the password” w menu startowym przywraca hasło `supla`.
+  Panel prosi wtedy o nowe, jak w świeżym systemie. Menu startowe na
+  x86-64 pokazuje się przez 3 sekundy zamiast 1. Strona logowania mówi,
+  jak to zrobić.
+
 ## 0.16.2
 
 - Przerwa w sieci (wyjęty kabel, brak DHCP) nie odtwarza już Supla Cloud,

@@ -142,6 +142,11 @@ karcie nie pomoże, gdy karta padnie. Zobacz [pełna kopia](backup.md).
 
 - Panel się nie otwiera: sprawdź adres IP w routerze i pamiętaj o `https://`
   i porcie `:8443`. Po pierwszym włączeniu daj urządzeniu kilka minut.
+- Nie pamiętasz hasła do panelu: przy Raspberry Pi utwórz pusty plik
+  `reset-password` na partycji startowej karty (tej, którą widzi Windows),
+  na komputerze albo maszynie wirtualnej wybierz w menu startowym „SuplaOS:
+  reset the password” (pokazuje się przez 3 sekundy przy starcie). Potem
+  zaloguj się hasłem `supla` i ustaw nowe. Nic więcej się nie zmienia.
 - Na stronie System jest Raport do zgłoszenia: wersje, sprzęt, stan
   dodatków i ostatnia nieudana operacja z końcem logu, bez haseł, tokenów,
   e-maili i domeny. Wklej go, pytając o pomoc.

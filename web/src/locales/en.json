@@ -26,7 +26,8 @@
     "title": "Log in",
     "password": "Password",
     "submit": "Log in",
-    "hint": "User {user}. A fresh system has the password {password}."
+    "hint": "User {user}. A fresh system has the password {password}.",
+    "forgot": "Forgot the password? Raspberry Pi: put an empty file reset-password on the card, on its boot partition. PC or virtual machine: choose \"SuplaOS: reset the password\" in the boot menu. After the start the password is supla again."
   },
   "password": {
     "title": "Change password",

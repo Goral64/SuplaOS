@@ -147,6 +147,11 @@ won't help when the card dies. See [full backup](backup.md).
 - The panel doesn't open: check the IP address in the router and remember
   `https://` and the port `:8443`. Give the device a few minutes after the
   first start.
+- Forgot the password of the panel: on a Raspberry Pi make an empty file
+  `reset-password` on the boot partition of the card (the one Windows
+  shows), on a PC or a virtual machine choose "SuplaOS: reset the password"
+  in the boot menu (it shows for 3 seconds at the start). Then log in with
+  `supla` and set a new password. Nothing else changes.
 - The System page has a Report for asking for help: versions, hardware,
   the state of the add-ons and the last failed operation with the end of
   its log, without passwords, tokens, e-mails and the domain. Paste it when
