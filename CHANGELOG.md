@@ -2,7 +2,7 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
-## Unreleased
+## 0.17.0
 
 - Forgotten password: on a Raspberry Pi an empty file `reset-password` on
   the boot partition of the card, on a PC or a virtual machine the boot

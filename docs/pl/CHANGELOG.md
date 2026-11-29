@@ -2,7 +2,7 @@
 
 [In English](../../CHANGELOG.md)
 
-## Niewydane
+## 0.17.0
 
 - Zapomniane hasło: na Raspberry Pi pusty plik `reset-password` na
   partycji startowej karty, na komputerze albo maszynie wirtualnej wpis
