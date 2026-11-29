@@ -9,7 +9,8 @@
   pliki, MQTT albo HTTP. Gdy na urządzeniu są Supla i Mosquitto, łączy się
   z nimi sam. Urządzenia dodaje się, edytuje i usuwa na stronie dodatku,
   w formularzu albo jako YAML, a strona pokazuje też GUID i ostatni stan
-  każdego z nich. Obraz buduje SuplaOS z wydań supla-device.
+  każdego z nich. Sprawdź przy kanale uruchamia jego źródło w dodatku
+  i pokazuje wartości, które odczyta urządzenie. Obraz buduje SuplaOS z wydań supla-device.
 
 ## 0.17.0
 

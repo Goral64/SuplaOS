@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -149,5 +150,56 @@ func must(t *testing.T, err error) {
 	t.Helper()
 	if err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestSd4lParse(t *testing.T) {
+	m := 0.001
+	keys := []sd4lCheckKey{{Name: "a", Key: 0, Multiplier: &m}, {Name: "b", Key: 1}, {Name: "c", Key: 2}, {Name: "d", Key: 3}, {Name: "e", Key: 4}}
+	got := sd4lParse("Simple", "45000\n0.31 0.20 0.10 1/200 999\ntrue\nabc\n", keys)
+	want := []string{"45", "0.31", "1", "", ""}
+	for i, v := range got {
+		s := ""
+		if v.Value != nil {
+			s = strconv.FormatFloat(*v.Value, 'f', -1, 64)
+		}
+		if s != want[i] || (s == "") == (v.Error == "") {
+			t.Errorf("simple %d: %+v", i, v)
+		}
+	}
+	keys = []sd4lCheckKey{{Key: "temp"}, {Key: "/sensor/0/h"}, {Key: "s"}, {Key: "none"}, {Key: "/sensor/9"}}
+	got = sd4lParse("Json", `{"temp": 21.5, "sensor": [{"h": "40.5%"}], "s": "x"}`, keys)
+	for i, w := range []string{"21.5", "40.5", "", "", ""} {
+		s := ""
+		if got[i].Value != nil {
+			s = strconv.FormatFloat(*got[i].Value, 'f', -1, 64)
+		}
+		if s != w || (s == "") == (got[i].Error == "") {
+			t.Errorf("json %d: %+v", i, got[i])
+		}
+	}
+	if v := sd4lParse("Json", "not json", []sd4lCheckKey{{Key: "a"}}); v[0].Error == "" {
+		t.Errorf("not JSON: %+v", v)
+	}
+}
+
+func TestSd4lSourceCommand(t *testing.T) {
+	args, err := sd4lSourceCommand(map[string]any{"type": "Cmd", "command": "echo 1"})
+	if err != nil || strings.Join(args, "|") != "sh|-c|echo 1" {
+		t.Errorf("cmd: %q %v", args, err)
+	}
+	args, _ = sd4lSourceCommand(map[string]any{"type": "MQTT", "state_topic": "a/'b"})
+	if args[len(args)-1] != "a/'b" || strings.Contains(args[2], "a/'b") {
+		t.Errorf("mqtt: topic only as an argument: %q", args)
+	}
+	args, _ = sd4lSourceCommand(map[string]any{"type": "HTTP", "url": "http://x/", "headers": map[string]any{"B": "2", "A": "1"},
+		"auth": map[string]any{"type": "bearer_file", "token_file": "/data/t"}})
+	if !strings.HasSuffix(strings.Join(args, "|"), "sh|http://x/|-H|A: 1|-H|B: 2") || !strings.HasPrefix(args[2], "TOKEN_FILE='/data/t'; ") {
+		t.Errorf("http: %q", args)
+	}
+	for _, bad := range []map[string]any{nil, {"use": "x"}, {"type": "Cmd"}, {"type": "X"}, {"type": "MQTT", "state_topic": "a", "sub_topics": []any{"b"}}} {
+		if _, err := sd4lSourceCommand(bad); err == nil {
+			t.Errorf("%v: no error", bad)
+		}
 	}
 }

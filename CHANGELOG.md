@@ -9,7 +9,8 @@
   HTTP. With Supla and Mosquitto on the device it connects to them by
   itself. The devices are added, edited and removed on the add-on page,
   in a form or as YAML, and the page also shows the GUID and the last
-  state of each one. The image is built by SuplaOS from the releases of supla-device.
+  state of each one. Check by a channel runs its source in the add-on and
+  shows the values the device would read. The image is built by SuplaOS from the releases of supla-device.
 
 ## 0.17.0
 

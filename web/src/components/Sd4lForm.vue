@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isMap, parseDocument } from 'yaml'
+import { api } from '../api'
+import { localError } from '../errors'
 import { ask } from './dialog'
 import {
   channelTypes, commonFields, fieldValue, keyValue, mqttSection, newChannel, otherKeys, parserTypes, sourceTypes,
@@ -9,7 +11,7 @@ import {
 
 // A form over the YAML of one sd4l device. Every change is made in the
 // parsed document, so comments and keys the form doesn't know stay.
-const props = defineProps({ modelValue: { type: String, required: true }, registered: Boolean })
+const props = defineProps({ modelValue: { type: String, required: true }, registered: Boolean, device: { type: String, default: '' } })
 const emit = defineEmits(['update:modelValue'])
 const { t, te } = useI18n()
 const addType = ref('ThermometerParsed')
@@ -92,6 +94,28 @@ async function removeChannel(i) {
 }
 
 const scalar = (v) => v ?? ''
+
+// Check of a channel: its source runs in the container of the add-on and
+// the values are read as the device reads them.
+const results = ref({})
+const multiplierKey = { temperature: 'multiplier_temp', humidity: 'multiplier_humi' }
+
+async function check(i, ch) {
+  const t = channelTypes[ch.type]
+  const keys = t.values.filter((v) => ch[v] !== undefined).map((v) => {
+    const m = Number(ch[ch.type === 'ThermHygroMeterParsed' ? multiplierKey[v] : 'multiplier'])
+    return { name: v, key: ch[v], multiplier: ch.type !== 'CmdRelay' && Number.isFinite(m) && m !== 0 ? m : null }
+  })
+  results.value[i] = { busy: true }
+  try {
+    const res = await api('POST', '/sd4l/check', { device: props.device, source: ch.source, parser: ch.parser, keys })
+    results.value[i] = { ...res, error: res.error && localError(res.error) }
+  } catch (e) {
+    results.value[i] = { error: e.message }
+  }
+}
+
+const number = (v) => String(Number(v.toPrecision(10)))
 </script>
 
 <template>
@@ -176,6 +200,25 @@ const scalar = (v) => v ?? ''
               </div>
             </div>
             <p class="muted small">{{ part(ch, 'parser').value?.type === 'Json' ? $t('sd4l.jsonKey') : $t('sd4l.simpleKey') }}</p>
+            <template v-if="part(ch, 'source').kind === 'own' && part(ch, 'parser').kind === 'own'">
+              <button type="button" :disabled="results[i]?.busy" @click="check(i, ch)">
+                {{ results[i]?.busy ? $t('sd4l.checking') : $t('sd4l.check') }}
+              </button>
+              <div v-if="results[i] && !results[i].busy" class="result">
+                <div v-if="results[i].error" class="alert error small">{{ results[i].error }}</div>
+                <ul v-if="results[i].values?.length" class="values">
+                  <li v-for="v in results[i].values" :key="v.name">
+                    {{ label('field', v.name) }} <code>{{ v.key }}</code>:
+                    <strong v-if="v.value !== undefined && v.value !== null">{{ number(v.value) }}</strong>
+                    <span v-else class="bad">{{ localError(v.error) }}</span>
+                  </li>
+                </ul>
+                <details v-if="results[i].output !== undefined">
+                  <summary class="small muted">{{ $t('sd4l.output') }}</summary>
+                  <pre class="log small">{{ (results[i].output || $t('sd4l.noOutput')) + (results[i].truncated ? '\n…' : '') }}</pre>
+                </details>
+              </div>
+            </template>
           </div>
         </template>
 
@@ -206,4 +249,8 @@ const scalar = (v) => v ?? ''
 .check { display: flex; gap: .4rem; align-items: center; margin: .3rem 0; }
 .check input { width: auto; }
 button.link.danger { color: var(--danger); }
+.result { margin-top: .5rem; }
+.values { margin: .3rem 0; padding-left: 1.2rem; }
+.bad { color: var(--danger); }
+.result pre { max-height: 14rem; overflow: auto; white-space: pre-wrap; }
 </style>

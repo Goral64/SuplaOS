@@ -126,7 +126,7 @@ async function remove(d) {
         <a href="#" :class="{ 'router-link-active': mode === 'form' }" @click.prevent="mode = 'form'">{{ $t('sd4l.form') }}</a>
         <a href="#" :class="{ 'router-link-active': mode === 'yaml' }" @click.prevent="mode = 'yaml'">YAML</a>
       </nav>
-      <Sd4lForm v-if="mode === 'form'" v-model="editing.yaml" :registered="editing.registered" />
+      <Sd4lForm v-if="mode === 'form'" v-model="editing.yaml" :registered="editing.registered" :device="editing.name" />
       <div v-else class="field">
         <textarea id="sd4l-yaml" v-model="editing.yaml" rows="22" spellcheck="false" aria-label="YAML"></textarea>
         <div class="help">

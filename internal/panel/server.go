@@ -187,6 +187,7 @@ func (s *Server) Handler() http.Handler {
 	api("GET /api/sd4l/devices/{name}", s.getSd4lDevice)
 	api("PUT /api/sd4l/devices/{name}", s.putSd4lDevice)
 	api("DELETE /api/sd4l/devices/{name}", s.deleteSd4lDevice)
+	api("POST /api/sd4l/check", s.checkSd4l)
 	api("GET /api/migration", s.getMigration)
 	api("POST /api/migration/fetch", s.fetchMigration)
 	api("POST /api/migration/prepare", s.prepareMigration)
