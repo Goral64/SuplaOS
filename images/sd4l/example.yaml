@@ -1,0 +1,35 @@
+# An example device. Channels may be added at the end of the list only:
+# Supla doesn't let a registered device change the order or the type of
+# its channels, nor remove them.
+# All options: https://github.com/SUPLA/supla-device/blob/main/extras/examples/linux/README.md
+
+name: SuplaOS ${SUPLAOS_HOSTNAME}
+log_level: info
+security_level: ${SUPLA_SECURITY_LEVEL}
+
+supla:
+  server: ${SUPLA_SERVER}
+  mail: ${SUPLA_EMAIL}
+
+channels:
+  # Temperature of the processor, in thousandths of a degree.
+  - type: ThermometerParsed
+    temperature: 0
+    multiplier: 0.001
+    source:
+      type: File
+      file: /sys/class/thermal/thermal_zone0/temp
+      expiration_time_sec: 0
+    parser:
+      type: Simple
+
+  # Load average of the last minute, from a command.
+  - type: GeneralPurposeMeasurementParsed
+    value: 0
+    default_value_precision: 2
+    source:
+      type: Cmd
+      command: "cut -d ' ' -f 1 /proc/loadavg"
+    parser:
+      type: Simple
+      refresh_time_ms: 10000

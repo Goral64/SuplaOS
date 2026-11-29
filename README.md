@@ -7,7 +7,7 @@ machines ([Proxmox, VirtualBox, VMware, Hyper-V](docs/virtual-machines.md)), bui
 [supla-docker](https://github.com/SUPLA/supla-docker), i.e. your own Supla
 server at home. Write the image to an SD card or a disk, power the device on
 and do the rest from a web browser. Besides Supla you can add extras: an MQTT
-broker, Zigbee2MQTT, Zigbee2Supla, SUPLA Scripts, Node-RED.
+broker, Zigbee2MQTT, Zigbee2Supla, SUPLA Scripts, Node-RED, Supla Device for Linux.
 
 The project is at an early stage. The Raspberry Pi image runs on a Pi 4
 with an SSD and on a Pi 3B+ (Supla is fine there, but with 1 GB of RAM I
@@ -108,6 +108,23 @@ Mosquitto add-on the Supla nodes read the state of the channels over MQTT
 (when MQTT is on in the Supla add-on), and the MQTT nodes connect to server
 `mosquitto`, port 1883, with `${MQTT_USERNAME}` and `${MQTT_PASSWORD}` as the
 login.
+
+Supla Device for Linux runs
+[supla-device-linux](https://github.com/SUPLA/supla-device/tree/main/extras/examples/linux)
+and lets you make your own Supla devices. Each device is one file in
+`/srv/suplaos/stack/var/sd4l/devices/<name>.yaml`, and its channels take
+values from commands, files, MQTT or HTTP. On the first start there is an
+example with the processor temperature and the load. In the files
+`${SUPLA_SERVER}`, `${SUPLA_EMAIL}` and `${SUPLA_SECURITY_LEVEL}` come from the
+settings of the add-on (with Supla on the device it connects to the local
+server), `${MQTT_HOST}`, `${MQTT_PORT}`, `${MQTT_USERNAME}` and
+`${MQTT_PASSWORD}` from the Mosquitto add-on or the settings. After a change
+restart the add-on. Commands run in the container, not on the system: it has
+bash, curl, jq, ping and mosquitto_pub/sub, and own scripts go to
+`var/sd4l/scripts` (`/data/scripts` in the container). Channels may only be
+added at the end of the list; changing their order or type makes Supla
+refuse the device. The GUID of each device is in `var/sd4l/state`, which goes
+into the [full backup](docs/backup.md).
 
 The same can be done from SSH with `suplaos`:
 

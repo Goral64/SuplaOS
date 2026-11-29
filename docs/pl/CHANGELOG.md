@@ -2,6 +2,13 @@
 
 [In English](../../CHANGELOG.md)
 
+## Unreleased
+
+- Nowy dodatek Supla Device for Linux: własne urządzenia Supli, każde jako
+  plik YAML dla supla-device-linux, z kanałami zasilanymi przez polecenia,
+  pliki, MQTT albo HTTP. Gdy na urządzeniu są Supla i Mosquitto, łączy się
+  z nimi sam. Obraz buduje SuplaOS z wydań supla-device.
+
 ## 0.17.0
 
 - Zapomniane hasło: na Raspberry Pi pusty plik `reset-password` na

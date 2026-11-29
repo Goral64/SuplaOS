@@ -1,0 +1,137 @@
+name: sd4l
+
+# The sd4l add-on runs supla-device-linux of SUPLA/supla-device, which has
+# no image of its own: images/sd4l builds it from a release into
+# ghcr.io/goral64/sd4l:<release>-<revision> (amd64 and arm64, each on its
+# own runner, compiling under emulation takes too long). Once a day a new
+# release becomes an image and a pull request that points the add-on at it.
+# A change in images/sd4l needs a new number in images/sd4l/revision.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  push:
+    branches: [main]
+    paths: [images/sd4l/**]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: supla-device version, e.g. 26.9.2 (default the latest release)
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  packages: write
+
+env:
+  IMAGE: ghcr.io/goral64/sd4l
+  COMPOSE: addons/sd4l/docker-compose.sd4l.yml
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      supla_device: ${{ steps.check.outputs.supla_device }}
+      version: ${{ steps.check.outputs.version }}
+      current: ${{ steps.check.outputs.current }}
+      built: ${{ steps.check.outputs.built }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look for a new release
+        id: check
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          sd="${VERSION:-$(gh api repos/SUPLA/supla-device/releases/latest -q .tag_name)}"
+          sd="${sd#v}"
+          version="$sd-$(cat images/sd4l/revision)"
+          current=$(sed -n "s|.*$IMAGE:\([0-9.-]*\)}.*|\1|p" "$COMPOSE")
+          built=false
+          docker manifest inspect "$IMAGE:$version" >/dev/null 2>&1 && built=true
+          echo "sd4l $version (add-on: $current, image built: $built)"
+          echo "supla_device=$sd" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "built=$built" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    if: needs.check.outputs.built == 'false'
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          SD: ${{ needs.check.outputs.supla_device }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          docker buildx create --use
+          docker buildx build images/sd4l \
+            --platform "linux/${{ matrix.arch }}" \
+            --build-arg "SUPLA_DEVICE_VERSION=$SD" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            --label "org.opencontainers.image.description=supla-device-linux $SD for SuplaOS" \
+            --label "org.opencontainers.image.licenses=GPL-2.0-or-later" \
+            -t "$IMAGE:$VERSION-${{ matrix.arch }}" \
+            --push
+
+  manifest:
+    needs: [check, build]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Both architectures under one tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          docker buildx imagetools create -t "$IMAGE:$VERSION" \
+            "$IMAGE:$VERSION-amd64" "$IMAGE:$VERSION-arm64"
+
+  pull-request:
+    needs: [check, manifest]
+    # Also when the image was there already, but not in the add-on.
+    if: >-
+      always() && needs.check.result == 'success' &&
+      (needs.manifest.result == 'success' || needs.check.outputs.built == 'true') &&
+      needs.check.outputs.version != needs.check.outputs.current
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SD: ${{ needs.check.outputs.supla_device }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          sed -i "s|$IMAGE:[0-9.-]*}|$IMAGE:$VERSION}|" "$COMPOSE"
+          title="supla-device-linux $SD (image $VERSION)"
+          {
+            echo "supla-device: https://github.com/SUPLA/supla-device/releases/tag/v$SD"
+            echo
+            echo "Image: $IMAGE:$VERSION"
+          } > "$RUNNER_TEMP/pr.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B sd4l
+          git commit -q -am "$title"
+          git push -q -f origin sd4l
+          if [ "$(gh pr view sd4l --json state -q .state 2>/dev/null)" = OPEN ]; then
+            gh pr edit sd4l --title "$title" --body-file "$RUNNER_TEMP/pr.md"
+          else
+            gh pr create --head sd4l --base main --title "$title" --body-file "$RUNNER_TEMP/pr.md"
+          fi

@@ -1,0 +1,57 @@
+id: sd4l
+name: Supla Device for Linux
+description:
+  en: Own Supla devices with channels fed by commands, files, MQTT or HTTP
+  pl: Własne urządzenia Supli z kanałami zasilanymi przez polecenia, pliki, MQTT albo HTTP
+recommends: [supla]
+compose:
+  - docker-compose.sd4l.yml
+  - file: docker-compose.sd4l-supla.yml
+    when: {installed: supla}
+  - file: docker-compose.sd4l-mosquitto.yml
+    when: {installed: mosquitto}
+services: [sd4l]
+images:
+  sd4l:
+    changelog: https://github.com/SUPLA/supla-device/releases
+dirs: [var/sd4l]
+# devices/ - device files, state/ - GUID and AUTHKEY of the devices (back
+# them up!), scripts/ - own scripts for the Cmd sources.
+data: [var/sd4l]
+# Its files change while it runs: stopped for a full backup.
+full_backup:
+  stop: true
+
+options:
+  - key: SD4L_SUPLA_EMAIL
+    label: {en: Supla account e-mail, pl: E-mail konta Supla}
+    help:
+      en: "Put in the device files as ${SUPLA_EMAIL}."
+      pl: "Wstawiany do plików urządzeń jako ${SUPLA_EMAIL}."
+    type: email
+    required: true
+  - key: SD4L_SUPLA_SERVER
+    label: {en: Supla server, pl: Serwer Supla}
+    help:
+      en: "Supla Cloud server of your account, e.g. svr12.supla.org. Put in the device files as ${SUPLA_SERVER}."
+      pl: "Serwer Supla Cloud twojego konta, np. svr12.supla.org. Wstawiany do plików urządzeń jako ${SUPLA_SERVER}."
+    required: true
+    when: {not_installed: supla}
+  - key: SD4L_MQTT_HOST
+    label: {en: MQTT broker, pl: Broker MQTT}
+    help:
+      en: "For MQTT sources, put in the device files as ${MQTT_HOST}, ${MQTT_PORT}, ${MQTT_USERNAME}, ${MQTT_PASSWORD}."
+      pl: "Dla źródeł MQTT, wstawiany do plików urządzeń jako ${MQTT_HOST}, ${MQTT_PORT}, ${MQTT_USERNAME}, ${MQTT_PASSWORD}."
+    when: {not_installed: mosquitto}
+  - key: SD4L_MQTT_PORT
+    label: {en: MQTT port, pl: Port MQTT}
+    type: port
+    default: "1883"
+    when: {not_installed: mosquitto}
+  - key: SD4L_MQTT_USERNAME
+    label: {en: MQTT user, pl: Użytkownik MQTT}
+    when: {not_installed: mosquitto}
+  - key: SD4L_MQTT_PASSWORD
+    label: {en: MQTT password, pl: Hasło MQTT}
+    type: password
+    when: {not_installed: mosquitto}

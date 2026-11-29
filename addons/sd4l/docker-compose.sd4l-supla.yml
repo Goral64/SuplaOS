@@ -1,0 +1,10 @@
+# Local Supla server from the supla add-on.
+services:
+  sd4l:
+    environment:
+      SUPLA_SERVER: supla-server.local
+      # Its certificate is signed by the CA of the device, which sd4l can't
+      # be given: no check, the connection doesn't leave the device.
+      SUPLA_SECURITY_LEVEL: "2"
+    depends_on:
+      - supla-server

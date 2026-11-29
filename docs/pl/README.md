@@ -7,7 +7,7 @@ System na Raspberry Pi 4/5, komputery x86-64 i maszyny wirtualne
 [supla-docker](https://github.com/SUPLA/supla-docker), czyli własny serwer
 Supli w domu. Wgrywasz obraz na kartę albo dysk, włączasz urządzenie
 i resztę robisz z przeglądarki. Oprócz Supli można dołożyć dodatki:
-brokera MQTT, Zigbee2MQTT, Zigbee2Supla, SUPLA Scripts, Node-RED.
+brokera MQTT, Zigbee2MQTT, Zigbee2Supla, SUPLA Scripts, Node-RED, Supla Device for Linux.
 
 Projekt jest na wczesnym etapie. Obraz dla Raspberry Pi działa na Pi 4
 z dyskiem SSD i na Pi 3B+ (Supla działa tam dobrze, ale przy 1 GB RAM nie
@@ -105,6 +105,22 @@ cloud.supla.org, wklej w ustawieniach dodatku token zrobiony tam. Z dodatkiem
 Mosquitto węzły Supli czytają stan kanałów przez MQTT (gdy w dodatku Supla
 MQTT jest włączone), a węzły MQTT łączą się z serwerem `mosquitto`, port 1883,
 z loginem `${MQTT_USERNAME}` i hasłem `${MQTT_PASSWORD}`.
+
+Supla Device for Linux uruchamia
+[supla-device-linux](https://github.com/SUPLA/supla-device/tree/main/extras/examples/linux)
+i pozwala zrobić własne urządzenia Supli. Każde urządzenie to jeden plik
+`/srv/suplaos/stack/var/sd4l/devices/<nazwa>.yaml`, a jego kanały biorą
+wartości z poleceń, plików, MQTT albo HTTP. Przy pierwszym uruchomieniu jest
+przykład z temperaturą procesora i obciążeniem. W plikach `${SUPLA_SERVER}`,
+`${SUPLA_EMAIL}` i `${SUPLA_SECURITY_LEVEL}` pochodzą z ustawień dodatku (gdy
+Supla działa na urządzeniu, łączy się z lokalnym serwerem), a `${MQTT_HOST}`,
+`${MQTT_PORT}`, `${MQTT_USERNAME}` i `${MQTT_PASSWORD}` z dodatku Mosquitto
+albo z ustawień. Po zmianie trzeba zrestartować dodatek. Polecenia działają
+w kontenerze, nie w systemie: jest tam bash, curl, jq, ping
+i mosquitto_pub/sub, a własne skrypty wrzuca się do `var/sd4l/scripts`
+(`/data/scripts` w kontenerze). Kanały można tylko dopisywać na końcu listy;
+po zmianie ich kolejności albo typu Supla odrzuci urządzenie. GUID każdego
+urządzenia jest w `var/sd4l/state`, który trafia do [pełnej kopii](backup.md).
 
 To samo można zrobić przez SSH poleceniem `suplaos`:
 
