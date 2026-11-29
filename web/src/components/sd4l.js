@@ -90,10 +90,11 @@ export const sourceTypes = {
 
 export const parserTypes = ['Simple', 'Json']
 
-// newChannel is what a channel of the type starts with.
-export function newChannel(type) {
+// newChannel is what a channel of the type starts with, under a number
+// no channel had: a removed one may still be in Supla Cloud.
+export function newChannel(type, number) {
   const t = channelTypes[type]
-  const ch = { type }
+  const ch = { type, channel_number: number }
   if (t.parsed === true) {
     t.values.forEach((v, i) => { ch[v] = i })
     ch.source = { type: 'Cmd', command: 'echo 0' }

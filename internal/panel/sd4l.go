@@ -33,12 +33,13 @@ supla:
   server: ${SUPLA_SERVER}
   mail: ${SUPLA_EMAIL}
 
-# Channels may be added at the end of the list only: Supla doesn't let a
-# registered device change the order or the type of its channels, nor
-# remove them.
+# Supla knows the channels by channel_number: keep the numbers. A channel
+# removed or with another type under its number is a conflict, which ends
+# when that channel is removed in Supla Cloud.
 # All options: https://github.com/SUPLA/supla-device/blob/main/extras/examples/linux/README.md
 channels:
   - type: GeneralPurposeMeasurementParsed
+    channel_number: 0
     value: 0
     source:
       type: Cmd
@@ -178,8 +179,18 @@ type sd4lConfig struct {
 		Mail   string `yaml:"mail"`
 	} `yaml:"supla"`
 	Channels []struct {
-		Type string `yaml:"type"`
+		Type   string `yaml:"type"`
+		Number *int   `yaml:"channel_number"`
 	} `yaml:"channels"`
+}
+
+// number is the channel number Supla knows the channel by: channel_number,
+// or else its place in the list.
+func (c *sd4lConfig) number(i int) int {
+	if n := c.Channels[i].Number; n != nil {
+		return *n
+	}
+	return i
 }
 
 func parseSd4l(data []byte) (*sd4lConfig, error) {
@@ -195,23 +206,37 @@ func parseSd4l(data []byte) (*sd4lConfig, error) {
 	case c.StateFilesPath != "":
 		return nil, errors.New("leave out state_files_path: the add-on keeps the state of each device itself")
 	}
+	used := map[int]bool{}
 	for i, ch := range c.Channels {
-		if ch.Type == "" {
-			return nil, fmt.Errorf("channel %d has no type", i)
+		n := c.number(i)
+		switch {
+		case ch.Type == "":
+			return nil, fmt.Errorf("channel %d has no type", n)
+		case n < 0 || n > 127:
+			return nil, fmt.Errorf("channel number %d is not 0 to 127", n)
+		case used[n]:
+			return nil, fmt.Errorf("channel number %d is used twice", n)
 		}
+		used[n] = true
 	}
 	return &c, nil
 }
 
-// sd4lChannelChange says what a registered device would not accept:
-// channels removed, or another type of one of them.
+// sd4lChannelChange says what Supla takes as a conflict of a registered
+// device: a channel number gone, or another type under it. Supla knows
+// the channels by their numbers, new numbers are added.
 func sd4lChannelChange(old, next *sd4lConfig) error {
-	if len(next.Channels) < len(old.Channels) {
-		return fmt.Errorf("channels removed (%d instead of %d)", len(next.Channels), len(old.Channels))
+	types := map[int]string{}
+	for i, ch := range next.Channels {
+		types[next.number(i)] = ch.Type
 	}
 	for i, ch := range old.Channels {
-		if next.Channels[i].Type != ch.Type {
-			return fmt.Errorf("channel %d is %s instead of %s", i, next.Channels[i].Type, ch.Type)
+		n := old.number(i)
+		switch t, ok := types[n]; {
+		case !ok:
+			return fmt.Errorf("channel %d (%s) removed", n, ch.Type)
+		case t != ch.Type:
+			return fmt.Errorf("channel %d is %s instead of %s", n, t, ch.Type)
 		}
 	}
 	return nil

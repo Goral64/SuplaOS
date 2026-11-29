@@ -10,7 +10,9 @@
   itself. The devices are added, edited and removed on the add-on page,
   in a form or as YAML, and the page also shows the GUID and the last
   state of each one. Check by a channel runs its source in the add-on and
-  shows the values the device would read. The image is built by SuplaOS from the releases of supla-device.
+  shows the values the device would read. Each channel keeps its number,
+  so removing one doesn't move the others. How to set it up:
+  [Supla Device for Linux](docs/sd4l.md). The image is built by SuplaOS from the releases of supla-device.
 
 ## 0.17.0
 

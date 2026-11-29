@@ -108,22 +108,10 @@ z loginem `${MQTT_USERNAME}` i hasłem `${MQTT_PASSWORD}`.
 
 Supla Device for Linux uruchamia
 [supla-device-linux](https://github.com/SUPLA/supla-device/tree/main/extras/examples/linux)
-i pozwala zrobić własne urządzenia Supli. Każde urządzenie to jeden plik
-YAML, edytowany na stronie dodatku w formularzu (ze sprawdzeniem, co kanał
-odczyta) albo jako YAML (albo w `/srv/suplaos/stack/var/sd4l/devices`), a
-jego kanały biorą wartości z poleceń, plików, MQTT albo HTTP. Przy pierwszym
-uruchomieniu jest przykład z temperaturą procesora i obciążeniem. W plikach
-`${SUPLA_SERVER}`, `${SUPLA_EMAIL}` i `${SUPLA_SECURITY_LEVEL}` pochodzą z
-ustawień dodatku (gdy Supla działa na urządzeniu, łączy się z lokalnym
-serwerem), a `${MQTT_HOST}`, `${MQTT_PORT}`, `${MQTT_USERNAME}` i
-`${MQTT_PASSWORD}` z dodatku Mosquitto albo z ustawień. Zapis na stronie
-dodatku sam go restartuje, po zmianie przez SSH trzeba to zrobić samemu.
-Polecenia działają w kontenerze, nie w systemie: jest tam bash, curl, jq,
-ping i mosquitto_pub/sub, a własne skrypty wrzuca się do `var/sd4l/scripts`
-(`/data/scripts` w kontenerze). Kanały można tylko dopisywać na końcu listy;
-po zmianie ich kolejności albo typu Supla odrzuci urządzenie, przed czym
-panel ostrzega. GUID każdego urządzenia jest w `var/sd4l/state`, który
-trafia do [pełnej kopii](backup.md).
+i pozwala zrobić własne urządzenia Supli z kanałami, które biorą wartości z
+poleceń, plików, MQTT albo HTTP. Urządzenia edytuje się na stronie dodatku, w
+formularzu albo jako YAML, a Sprawdź przy kanale pokazuje, co odczyta. Jak je
+ustawić, z przykładami, opisuje [Supla Device for Linux](sd4l.md).
 
 To samo można zrobić przez SSH poleceniem `suplaos`:
 

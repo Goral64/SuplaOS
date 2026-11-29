@@ -1,5 +1,5 @@
 <script setup>
-import { defineAsyncComponent, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { api, ApiError } from '../api'
 import { ask } from './dialog'
@@ -9,7 +9,8 @@ import { runJob } from './jobs'
 // The form comes with the YAML parser, loaded only when needed.
 const Sd4lForm = defineAsyncComponent(() => import('./Sd4lForm.vue'))
 const emit = defineEmits(['saved'])
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const guide = computed(() => 'https://github.com/Goral64/SuplaOS/blob/main/docs/' + (locale.value === 'pl' ? 'pl/' : '') + 'sd4l.md')
 const devices = ref(null)
 const template = ref('')
 const error = ref('')
@@ -97,7 +98,7 @@ async function remove(d) {
       <span class="spacer"></span>
       <button type="button" class="link" @click="load">{{ $t('sd4l.refresh') }}</button>
     </div>
-    <p class="muted">{{ $t('sd4l.intro') }}</p>
+    <p class="muted">{{ $t('sd4l.intro') }} <a :href="guide" target="_blank" rel="noopener">{{ $t('sd4l.guide') }}</a></p>
     <div v-if="error" class="alert error">{{ error }}</div>
 
     <p v-if="devices && !devices.length" class="muted">{{ $t('sd4l.none') }}</p>

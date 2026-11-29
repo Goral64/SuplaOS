@@ -45,12 +45,20 @@ func TestParseSd4l(t *testing.T) {
 
 func TestSd4lChannelChange(t *testing.T) {
 	old, _ := parseSd4l([]byte(sd4lTwo))
+	numbered := "name: N\nsupla: {server: a, mail: b}\nchannels:\n" +
+		"  - {type: ThermometerParsed, channel_number: 0}\n  - {type: VirtualRelay, channel_number: 1}\n"
 	for text, ok := range map[string]bool{
 		sd4lTwo:                              true,
 		sd4lTwo + "  - type: BinaryParsed\n": true,
+		numbered:                             true,
+		// A new channel under a new number, also before the others.
+		"name: N\nsupla: {server: a, mail: b}\nchannels:\n  - {type: BinaryParsed, channel_number: 5}\n" +
+			"  - {type: ThermometerParsed, channel_number: 0}\n  - {type: VirtualRelay, channel_number: 1}\n": true,
 		strings.Replace(sd4lTwo, "  - type: VirtualRelay\n", "", 1):                                                           false,
 		strings.Replace(sd4lTwo, "type: VirtualRelay", "type: CmdRelay", 1):                                                   false,
 		strings.Replace(sd4lTwo, "ThermometerParsed\n  - type: VirtualRelay", "VirtualRelay\n  - type: ThermometerParsed", 1): false,
+		// Channel 0 removed: 1 keeps its number, still a conflict for 0.
+		"name: N\nsupla: {server: a, mail: b}\nchannels:\n  - {type: VirtualRelay, channel_number: 1}\n": false,
 	} {
 		next, err := parseSd4l([]byte(text))
 		if err != nil {
@@ -58,6 +66,14 @@ func TestSd4lChannelChange(t *testing.T) {
 		}
 		if err := sd4lChannelChange(old, next); (err == nil) != ok {
 			t.Errorf("%q: %v", text, err)
+		}
+	}
+	for _, bad := range []string{
+		"supla: {server: a, mail: b}\nchannels:\n  - {type: A, channel_number: 1}\n  - {type: B}\n",
+		"supla: {server: a, mail: b}\nchannels:\n  - {type: A, channel_number: 128}\n",
+	} {
+		if _, err := parseSd4l([]byte(bad)); err == nil {
+			t.Errorf("%q: no error", bad)
 		}
 	}
 }

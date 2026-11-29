@@ -10,7 +10,9 @@
   z nimi sam. Urządzenia dodaje się, edytuje i usuwa na stronie dodatku,
   w formularzu albo jako YAML, a strona pokazuje też GUID i ostatni stan
   każdego z nich. Sprawdź przy kanale uruchamia jego źródło w dodatku
-  i pokazuje wartości, które odczyta urządzenie. Obraz buduje SuplaOS z wydań supla-device.
+  i pokazuje wartości, które odczyta urządzenie. Każdy kanał zachowuje
+  swój numer, więc usunięcie jednego nie przesuwa pozostałych. Jak to
+  ustawić: [Supla Device for Linux](sd4l.md). Obraz buduje SuplaOS z wydań supla-device.
 
 ## 0.17.0
 

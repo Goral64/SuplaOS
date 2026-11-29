@@ -1,6 +1,7 @@
-# An example device. Channels may be added at the end of the list only:
-# Supla doesn't let a registered device change the order or the type of
-# its channels, nor remove them.
+# An example device. Supla knows the channels by channel_number: keep the
+# numbers. A channel removed or with another type under its number is a
+# conflict, which ends when that channel is removed in Supla Cloud.
+# How to set up devices: https://github.com/Goral64/SuplaOS/blob/main/docs/sd4l.md
 # All options: https://github.com/SUPLA/supla-device/blob/main/extras/examples/linux/README.md
 
 name: SuplaOS ${SUPLAOS_HOSTNAME}
@@ -14,6 +15,7 @@ supla:
 channels:
   # Temperature of the processor, in thousandths of a degree.
   - type: ThermometerParsed
+    channel_number: 0
     temperature: 0
     multiplier: 0.001
     source:
@@ -25,6 +27,7 @@ channels:
 
   # Load average of the last minute, from a command.
   - type: GeneralPurposeMeasurementParsed
+    channel_number: 1
     value: 0
     default_value_precision: 2
     source:

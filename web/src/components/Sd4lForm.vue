@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { isMap, parseDocument } from 'yaml'
+import { isMap, isSeq, parseDocument } from 'yaml'
 import { api } from '../api'
 import { localError } from '../errors'
 import { ask } from './dialog'
@@ -27,9 +27,29 @@ const parsed = computed(() => {
   return { js, channels: Array.isArray(js.channels) ? js.channels : [] }
 })
 
+// Supla knows channels by their numbers: each channel gets channel_number
+// (its place in the list, as sd4l numbers it without one) before the
+// first change, so removing a channel doesn't move the others.
+function fixNumbers(doc) {
+  const seq = doc.get('channels')
+  if (!isSeq(seq)) return
+  const used = new Set(seq.items.filter((m) => isMap(m) && m.has('channel_number')).map((m) => Number(m.get('channel_number'))))
+  seq.items.forEach((m, i) => {
+    if (!isMap(m) || m.has('channel_number')) return
+    let n = i
+    while (used.has(n)) n++
+    used.add(n)
+    const at = m.items.findIndex((p) => p.key?.value === 'type') + 1
+    m.items.splice(at, 0, doc.createPair('channel_number', n))
+  })
+}
+
+const nextNumber = (channels) => Math.max(-1, ...channels.map((c, i) => Number(c?.channel_number ?? i))) + 1
+
 function change(fn) {
   const doc = parseDocument(props.modelValue)
   if (doc.errors.length) return
+  fixNumbers(doc)
   fn(doc)
   // A channel reading MQTT needs the broker of the add-on.
   const channels = doc.toJS()?.channels || []
@@ -80,18 +100,21 @@ function setStateSource(i, on) {
 
 function addChannel() {
   change((doc) => {
-    const node = doc.createNode(newChannel(addType.value))
     const seq = doc.get('channels')
-    if (seq && typeof seq.add === 'function') seq.add(node)
-    else doc.set('channels', doc.createNode([newChannel(addType.value)]))
+    const ch = newChannel(addType.value, nextNumber(doc.toJS()?.channels || []))
+    if (isSeq(seq)) seq.add(doc.createNode(ch))
+    else doc.set('channels', doc.createNode([ch]))
   })
 }
 
-async function removeChannel(i) {
-  const text = t('sd4l.removeChannel', { n: i }) + (props.registered ? ' ' + t('sd4l.removeRegistered') : '')
+async function removeChannel(i, n) {
+  const text = t('sd4l.removeChannel', { n }) + (props.registered ? ' ' + t('sd4l.removeRegistered', { n }) : '')
   if (!(await ask(text, { ok: t('sd4l.remove'), danger: true }))) return
+  results.value = {}
   change((doc) => doc.deleteIn(['channels', i]))
 }
+
+const numberOf = (ch, i) => ch?.channel_number ?? i
 
 const scalar = (v) => v ?? ''
 
@@ -128,10 +151,10 @@ const number = (v) => String(Number(v.toPrecision(10)))
 
     <div v-for="(ch, i) in parsed.channels" :key="i" class="channel">
       <div class="row">
-        <strong>{{ $t('sd4l.channel', { n: i }) }}: {{ label('type', ch?.type) }}</strong>
+        <strong>{{ $t('sd4l.channel', { n: numberOf(ch, i) }) }}: {{ label('type', ch?.type) }}</strong>
         <code class="small muted">{{ ch?.type }}</code>
         <span class="spacer"></span>
-        <button type="button" class="link small danger" @click="removeChannel(i)">{{ $t('sd4l.remove') }}</button>
+        <button type="button" class="link small danger" @click="removeChannel(i, numberOf(ch, i))">{{ $t('sd4l.remove') }}</button>
       </div>
 
       <p v-if="!channelTypes[ch?.type]" class="muted small">{{ $t('sd4l.yamlOnly') }}</p>

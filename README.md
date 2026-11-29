@@ -111,22 +111,10 @@ login.
 
 Supla Device for Linux runs
 [supla-device-linux](https://github.com/SUPLA/supla-device/tree/main/extras/examples/linux)
-and lets you make your own Supla devices. Each device is one YAML file,
-edited on the add-on page in a form (with a check of what a channel reads)
-or as YAML (or in `/srv/suplaos/stack/var/sd4l/devices`), and its channels
-take values from commands, files, MQTT or HTTP. On the first start there is
-an example with the processor temperature and the load. In the files
-`${SUPLA_SERVER}`, `${SUPLA_EMAIL}` and `${SUPLA_SECURITY_LEVEL}` come from
-the settings of the add-on (with Supla on the device it connects to the
-local server), `${MQTT_HOST}`, `${MQTT_PORT}`, `${MQTT_USERNAME}` and
-`${MQTT_PASSWORD}` from the Mosquitto add-on or the settings. Saving on the
-add-on page restarts it, after a change over SSH restart it yourself.
-Commands run in the container, not on the system: it has bash, curl, jq,
-ping and mosquitto_pub/sub, and own scripts go to `var/sd4l/scripts`
-(`/data/scripts` in the container). Channels may only be added at the end of
-the list; changing their order or type makes Supla refuse the device, and
-the panel warns about it. The GUID of each device is in `var/sd4l/state`,
-which goes into the [full backup](docs/backup.md).
+and lets you make your own Supla devices, with channels that take values
+from commands, files, MQTT or HTTP. The devices are edited on the add-on
+page, in a form or as YAML, and Check by a channel shows what it would read.
+How to set them up, with examples, is in [Supla Device for Linux](docs/sd4l.md).
 
 The same can be done from SSH with `suplaos`:
 
