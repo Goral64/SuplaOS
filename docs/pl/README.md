@@ -109,7 +109,7 @@ z loginem `${MQTT_USERNAME}` i hasłem `${MQTT_PASSWORD}`.
 Supla Device for Linux uruchamia
 [supla-device-linux](https://github.com/SUPLA/supla-device/tree/main/extras/examples/linux)
 i pozwala zrobić własne urządzenia Supli. Każde urządzenie to jeden plik
-YAML, edytowany na stronie dodatku (albo w
+YAML, edytowany na stronie dodatku w formularzu albo jako YAML (albo w
 `/srv/suplaos/stack/var/sd4l/devices`), a jego kanały biorą wartości z
 poleceń, plików, MQTT albo HTTP. Przy pierwszym uruchomieniu jest przykład z
 temperaturą procesora i obciążeniem. W plikach `${SUPLA_SERVER}`,

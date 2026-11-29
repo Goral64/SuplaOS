@@ -1,11 +1,13 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { defineAsyncComponent, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { api, ApiError } from '../api'
 import { ask } from './dialog'
 import { runJob } from './jobs'
 
 // Devices of the sd4l add-on: one YAML file of supla-device-linux each.
+// The form comes with the YAML parser, loaded only when needed.
+const Sd4lForm = defineAsyncComponent(() => import('./Sd4lForm.vue'))
 const emit = defineEmits(['saved'])
 const { t } = useI18n()
 const devices = ref(null)
@@ -15,6 +17,7 @@ const error = ref('')
 const editing = ref(null)
 const newName = ref('')
 const busy = ref(false)
+const mode = ref('form')
 const vars = ['SUPLA_SERVER', 'SUPLA_EMAIL', 'SUPLA_SECURITY_LEVEL', 'MQTT_HOST', 'MQTT_PORT', 'MQTT_USERNAME', 'MQTT_PASSWORD', 'SUPLAOS_HOSTNAME']
 
 async function load() {
@@ -33,7 +36,7 @@ async function edit(name) {
   error.value = ''
   try {
     const d = await api('GET', `/sd4l/devices/${name}`)
-    editing.value = { name, yaml: d.yaml, create: false }
+    editing.value = { name, yaml: d.yaml, create: false, registered: !!devices.value?.find((x) => x.name === name)?.guid }
   } catch (e) {
     error.value = e.message
   }
@@ -42,7 +45,7 @@ async function edit(name) {
 function add() {
   const name = newName.value.trim()
   if (!name) return
-  editing.value = { name, yaml: template.value, create: true }
+  editing.value = { name, yaml: template.value, create: true, registered: false }
   newName.value = ''
 }
 
@@ -118,9 +121,14 @@ async function remove(d) {
     </div>
 
     <form v-if="editing" class="mt" @submit.prevent="save()">
-      <div class="field">
-        <label for="sd4l-yaml">{{ editing.create ? $t('sd4l.newFile', { name: editing.name }) : `${editing.name}.yaml` }}</label>
-        <textarea id="sd4l-yaml" v-model="editing.yaml" rows="22" spellcheck="false"></textarea>
+      <h3 class="file">{{ editing.create ? $t('sd4l.newFile', { name: editing.name }) : `${editing.name}.yaml` }}</h3>
+      <nav class="tabs">
+        <a href="#" :class="{ 'router-link-active': mode === 'form' }" @click.prevent="mode = 'form'">{{ $t('sd4l.form') }}</a>
+        <a href="#" :class="{ 'router-link-active': mode === 'yaml' }" @click.prevent="mode = 'yaml'">YAML</a>
+      </nav>
+      <Sd4lForm v-if="mode === 'form'" v-model="editing.yaml" :registered="editing.registered" />
+      <div v-else class="field">
+        <textarea id="sd4l-yaml" v-model="editing.yaml" rows="22" spellcheck="false" aria-label="YAML"></textarea>
         <div class="help">
           {{ $t('sd4l.vars') }} <code v-for="v in vars" :key="v" class="var">{{ '${' + v + '}' }}</code><br>
           {{ $t('sd4l.help') }}
@@ -148,6 +156,7 @@ async function remove(d) {
 .state { margin: .3rem 0 0; padding-left: 1.2rem; color: var(--muted); }
 .error-text { color: var(--danger); }
 .var { margin-right: .3rem; }
+.file { margin: 0 0 .5rem; font-size: 1rem; }
 .actions { display: flex; gap: .5rem; }
 textarea { white-space: pre; word-break: normal; overflow-wrap: normal; overflow-x: auto; }
 </style>

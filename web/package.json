@@ -9,7 +9,8 @@
   "dependencies": {
     "vue": "3.5.18",
     "vue-i18n": "11.1.9",
-    "vue-router": "4.5.1"
+    "vue-router": "4.5.1",
+    "yaml": "2.9.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "5.2.4",
