@@ -2,7 +2,7 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
-## Unreleased
+## 0.18.2
 
 - The panel starts right after the first install of the suplaos package,
   not only after a restart of the system.

@@ -2,7 +2,7 @@
 
 [In English](../../CHANGELOG.md)
 
-## Unreleased
+## 0.18.2
 
 - Panel startuje od razu po pierwszej instalacji pakietu suplaos, a nie
   dopiero po ponownym uruchomieniu systemu.
