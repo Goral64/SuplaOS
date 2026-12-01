@@ -2,6 +2,14 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
+## Unreleased
+
+- The panel starts right after the first install of the suplaos package,
+  not only after a restart of the system.
+- The suplaos package installed on another Debian system gives /srv/suplaos
+  to the supla account, or to the first user in the docker or sudo group,
+  so that the suplaos command works there without sudo.
+
 ## 0.18.1
 
 - After an update of SuplaOS the panel remembers the last check for an

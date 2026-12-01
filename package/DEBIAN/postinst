@@ -31,6 +31,35 @@ EOS
   if [ -d /run/systemd/system ]; then
     systemctl stop rpcbind.socket rpcbind.service >/dev/null 2>&1 || true
   fi
+  # The image gives the data directory to the supla account. Installed on
+  # another system, it goes to supla or the first user in the docker or
+  # sudo group, so that the suplaos command works without sudo.
+  if [ ! -f /etc/suplaos-release ] && { [ ! -d /srv/suplaos ] || [ "$(stat -c %u /srv/suplaos)" = 0 ]; }; then
+    user=
+    if id supla >/dev/null 2>&1; then
+      user=supla
+    else
+      for g in docker sudo; do
+        for u in $(getent group "$g" | cut -d: -f4 | tr , ' '); do
+          uid=$(id -u "$u" 2>/dev/null) || continue
+          if [ "$uid" -ge 1000 ] && [ "$uid" -lt 65534 ]; then
+            user=$u
+            break 2
+          fi
+        done
+      done
+    fi
+    mkdir -p /srv/suplaos
+    if [ -n "$user" ]; then
+      group=$(id -gn "$user")
+      chown "$user:$group" /srv/suplaos
+      for f in /srv/suplaos/.lock /srv/suplaos/backups /srv/suplaos/ca; do
+        if [ -e "$f" ] && [ "$(stat -c %u "$f")" = 0 ]; then
+          chown "$user:$group" "$f"
+        fi
+      done
+    fi
+  fi
   # Up to 0.13.0 a backup uploaded in the panel created the backup
   # directory as root, and the suplaos command of the user failed on it.
   if [ -d /srv/suplaos/backups ]; then
@@ -46,8 +75,9 @@ EOS
     sed -i 's/^GRUB_TIMEOUT=1$/GRUB_TIMEOUT=3/' /etc/default/grub
     update-grub >/dev/null 2>&1 || true
   fi
-  # On a running system (not while the image is built) use the new panel.
+  # On a running system (not while the image is built) start the new panel,
+  # also after the first install of the package.
   if [ -d /run/systemd/system ]; then
-    systemctl try-restart suplaos-panel.service || true
+    systemctl restart suplaos-panel.service || true
   fi
 fi

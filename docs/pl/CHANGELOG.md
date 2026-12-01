@@ -2,6 +2,14 @@
 
 [In English](../../CHANGELOG.md)
 
+## Unreleased
+
+- Panel startuje od razu po pierwszej instalacji pakietu suplaos, a nie
+  dopiero po ponownym uruchomieniu systemu.
+- Pakiet suplaos zainstalowany na innym Debianie oddaje /srv/suplaos kontu
+  supla albo pierwszemu użytkownikowi z grupy docker lub sudo, żeby
+  polecenie suplaos działało tam bez sudo.
+
 ## 0.18.1
 
 - Po aktualizacji SuplaOS panel pamięta ostatnie sprawdzenie aktualizacji
