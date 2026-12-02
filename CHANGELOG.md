@@ -2,7 +2,7 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
-## Unreleased
+## 0.18.3
 
 - Zigbee2MQTT: new coordinator type deconz-38400 for ConBee I, RaspBee and
   RaspBee II. Since version 2.14.3 Zigbee2MQTT talks to deconz at 115200,

@@ -2,7 +2,7 @@
 
 [In English](../../CHANGELOG.md)
 
-## Unreleased
+## 0.18.3
 
 - Zigbee2MQTT: nowy typ koordynatora deconz-38400 dla ConBee I, RaspBee
   i RaspBee II. Od wersji 2.14.3 Zigbee2MQTT łączy się z deconz z prędkością
