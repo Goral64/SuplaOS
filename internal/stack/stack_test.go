@@ -149,6 +149,12 @@ func TestZigbeeSetup(t *testing.T) {
 	if env["ZIGBEE2MQTT_USB_ADAPTER"] != "zstack" {
 		t.Errorf("USB adapter type = %q", env["ZIGBEE2MQTT_USB_ADAPTER"])
 	}
+	// deCONZ at 38400: its own file instead of the adapter type one.
+	must(t, s.Configure("zigbee2mqtt", map[string]string{"ZIGBEE2MQTT_USB_ADAPTER": "deconz-38400"}))
+	if f := readEnv(t, s, ".env")["COMPOSE_FILE"]; !strings.Contains(f, "zigbee2mqtt-usb.yml:docker-compose.zigbee2mqtt-usb-deconz-38400.yml:") ||
+		strings.Contains(f, "usb-adapter") {
+		t.Errorf("deconz-38400: COMPOSE_FILE = %s", f)
+	}
 	// Installed before the option: the type chosen in zigbee2mqtt stays.
 	delete(s.State.Addons["zigbee2mqtt"].Options, "ZIGBEE2MQTT_USB_ADAPTER")
 	if v := s.Values(s.Catalog["zigbee2mqtt"])["ZIGBEE2MQTT_USB_ADAPTER"]; v != "keep" {

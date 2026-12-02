@@ -2,6 +2,14 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
+## Unreleased
+
+- Zigbee2MQTT: new coordinator type deconz-38400 for ConBee I, RaspBee and
+  RaspBee II. Since version 2.14.3 Zigbee2MQTT talks to deconz at 115200,
+  which works only with ConBee II and III, and the older sticks don't
+  start with it. If you have one of them, switch the type to deconz-38400
+  on the Zigbee2MQTT page.
+
 ## 0.18.2
 
 - The panel starts right after the first install of the suplaos package,

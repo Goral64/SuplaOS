@@ -1,0 +1,8 @@
+# deCONZ coordinators that talk at 38400 (ConBee I, RaspBee, RaspBee II).
+# Since 2.14.3 zigbee2mqtt uses 115200 for deconz, which fits only ConBee II
+# and III.
+services:
+  zigbee2mqtt:
+    environment:
+      ZIGBEE2MQTT_CONFIG_SERIAL_ADAPTER: deconz
+      ZIGBEE2MQTT_CONFIG_SERIAL_BAUDRATE: "38400"

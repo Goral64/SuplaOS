@@ -2,6 +2,13 @@
 
 [In English](../../CHANGELOG.md)
 
+## Unreleased
+
+- Zigbee2MQTT: nowy typ koordynatora deconz-38400 dla ConBee I, RaspBee
+  i RaspBee II. Od wersji 2.14.3 Zigbee2MQTT łączy się z deconz z prędkością
+  115200, a to działa tylko z ConBee II i III, starsze nie startują. Kto ma
+  jeden z nich, przestawia typ na deconz-38400 na stronie Zigbee2MQTT.
+
 ## 0.18.2
 
 - Panel startuje od razu po pierwszej instalacji pakietu suplaos, a nie

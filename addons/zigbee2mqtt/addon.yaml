@@ -12,6 +12,8 @@ compose:
   # Before the network file: its adapter type wins over one left from USB.
   - file: docker-compose.zigbee2mqtt-usb-adapter.yml
     when: {option: ZIGBEE2MQTT_USB_ADAPTER, in: [zstack, ember, deconz, zigate, zboss]}
+  - file: docker-compose.zigbee2mqtt-usb-deconz-38400.yml
+    when: {option: ZIGBEE2MQTT_USB_ADAPTER, equals: deconz-38400}
   - file: docker-compose.zigbee2mqtt-network.yml
     when: {option: ZIGBEE2MQTT_COORDINATOR, equals: network}
 services: [zigbee2mqtt]
@@ -43,10 +45,10 @@ options:
   - key: ZIGBEE2MQTT_USB_ADAPTER
     label: {en: Coordinator type, pl: Typ koordynatora}
     help:
-      en: zstack - TI CC2652/CC1352 (e.g. Sonoff ZBDongle-P), ember - Silicon Labs (e.g. Sonoff ZBDongle-E), deconz - ConBee, RaspBee
-      pl: zstack - TI CC2652/CC1352 (np. Sonoff ZBDongle-P), ember - Silicon Labs (np. Sonoff ZBDongle-E), deconz - ConBee, RaspBee
+      en: zstack - TI CC2652/CC1352 (e.g. Sonoff ZBDongle-P), ember - Silicon Labs (e.g. Sonoff ZBDongle-E), deconz - ConBee II and III, deconz-38400 - ConBee I, RaspBee, RaspBee II
+      pl: zstack - TI CC2652/CC1352 (np. Sonoff ZBDongle-P), ember - Silicon Labs (np. Sonoff ZBDongle-E), deconz - ConBee II i III, deconz-38400 - ConBee I, RaspBee, RaspBee II
     type: select
-    choices: [zstack, ember, deconz, zigate, zboss, keep]
+    choices: [zstack, ember, deconz, deconz-38400, zigate, zboss, keep]
     choice_labels:
       keep: {en: As set in Zigbee2MQTT, pl: Jak ustawiono w Zigbee2MQTT}
     default: zstack
