@@ -2,6 +2,14 @@
 
 [In English](../../CHANGELOG.md)
 
+## Unreleased
+
+- Supla Device for Linux 26.12. MQTT w plikach urządzeń wymaga teraz
+  `use_ssl` w sekcji `mqtt:`, bez tego urządzenie nie startuje. Formularz
+  i przykład w instrukcji mają już `use_ssl: false`, ale do pliku pisanego
+  ręcznie trzeba tę linię dopisać. Dodatek nie obsługuje połączenia
+  szyfrowanego (port 8883), trzeba podać zwykły port brokera, zwykle 1883.
+
 ## 0.18.3
 
 - Zigbee2MQTT: nowy typ koordynatora deconz-38400 dla ConBee I, RaspBee

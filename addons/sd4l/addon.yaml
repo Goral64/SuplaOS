@@ -45,6 +45,9 @@ options:
     when: {not_installed: mosquitto}
   - key: SD4L_MQTT_PORT
     label: {en: MQTT port, pl: Port MQTT}
+    help:
+      en: "Unencrypted connection only, usually 1883."
+      pl: "Tylko połączenie nieszyfrowane, zwykle 1883."
     type: port
     default: "1883"
     when: {not_installed: mosquitto}
