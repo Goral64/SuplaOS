@@ -13,6 +13,9 @@
   Pliki urządzeń dostają to przez `${MQTT_USE_SSL}` i `${MQTT_VERIFY_CA}`.
   Formularz wpisuje je w nową sekcję `mqtt:`, a tę, którą wpisał wcześniej
   (z `use_ssl: false`), zamienia przy najbliższej zmianie urządzenia.
+- Node-RED 5.0.10 z węzłami Supli 0.1.5. `connectedCode` w stanie z MQTT
+  ma teraz nazwy jak w Cloud, np. `NOT_CONNECTED` zamiast `DISCONNECTED`,
+  warto sprawdzić przepływy, które go porównują.
 
 ## 0.18.3
 

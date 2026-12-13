@@ -13,6 +13,9 @@
   device files get it through `${MQTT_USE_SSL}` and `${MQTT_VERIFY_CA}`.
   The form puts them in a new `mqtt:` section and replaces the one it
   wrote before (with `use_ssl: false`) on the next change of the device.
+- Node-RED 5.0.10 with the Supla nodes 0.1.5. The `connectedCode` of the
+  state from MQTT now has the names of the Cloud, e.g. `NOT_CONNECTED`
+  instead of `DISCONNECTED`, check flows that compare it.
 
 ## 0.18.3
 
