@@ -2,7 +2,7 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
-## Unreleased
+## 0.19.0
 
 - Supla Device for Linux 26.12. MQTT in the device files now needs
   `use_ssl` in the `mqtt:` section, otherwise the device doesn't start.
