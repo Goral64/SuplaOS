@@ -19,7 +19,7 @@ const editing = ref(null)
 const newName = ref('')
 const busy = ref(false)
 const mode = ref('form')
-const vars = ['SUPLA_SERVER', 'SUPLA_EMAIL', 'SUPLA_SECURITY_LEVEL', 'MQTT_HOST', 'MQTT_PORT', 'MQTT_USERNAME', 'MQTT_PASSWORD', 'SUPLAOS_HOSTNAME']
+const vars = ['SUPLA_SERVER', 'SUPLA_EMAIL', 'SUPLA_SECURITY_LEVEL', 'MQTT_HOST', 'MQTT_PORT', 'MQTT_USERNAME', 'MQTT_PASSWORD', 'MQTT_USE_SSL', 'MQTT_VERIFY_CA', 'SUPLAOS_HOSTNAME']
 
 async function load() {
   try {

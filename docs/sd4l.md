@@ -77,10 +77,10 @@ load and the processor temperature, are seen from the container too.
 
 The device files may use variables the add-on fills in on start:
 `${SUPLA_SERVER}`, `${SUPLA_EMAIL}`, `${SUPLA_SECURITY_LEVEL}`,
-`${MQTT_HOST}`, `${MQTT_PORT}`, `${MQTT_USERNAME}`, `${MQTT_PASSWORD}` and
-`${SUPLAOS_HOSTNAME}`. An MQTT channel added in the form adds the `mqtt:`
-section with these variables by itself. Other `$` signs, e.g. in commands,
-stay as they are.
+`${MQTT_HOST}`, `${MQTT_PORT}`, `${MQTT_USERNAME}`, `${MQTT_PASSWORD}`,
+`${MQTT_USE_SSL}`, `${MQTT_VERIFY_CA}` and `${SUPLAOS_HOSTNAME}`. An MQTT
+channel added in the form adds the `mqtt:` section with these variables by
+itself. Other `$` signs, e.g. in commands, stay as they are.
 
 ## Channel numbers
 
@@ -183,11 +183,19 @@ mqtt:
   port: ${MQTT_PORT}
   username: ${MQTT_USERNAME}
   password: ${MQTT_PASSWORD}
-  use_ssl: false
+  use_ssl: ${MQTT_USE_SSL}
+  verify_ca: ${MQTT_VERIFY_CA}
 ```
 
+`use_ssl` and `verify_ca` come from the MQTT encryption setting of the
+add-on (only there for a broker outside SuplaOS, the Mosquitto of SuplaOS
+is connected without encryption). With TLS the port is usually 8883. TLS
+without checking the certificate is for a broker with a self-signed
+certificate.
+
 Check by an MQTT channel waits for one message: a retained one, or the
-first that comes within 10 seconds.
+first that comes within 10 seconds. With TLS without checking the
+certificate Check doesn't work, the channel in the device does.
 
 ## State of a device
 

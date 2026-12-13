@@ -7,8 +7,12 @@
 - Supla Device for Linux 26.12. MQTT w plikach urządzeń wymaga teraz
   `use_ssl` w sekcji `mqtt:`, bez tego urządzenie nie startuje. Formularz
   i przykład w instrukcji mają już `use_ssl: false`, ale do pliku pisanego
-  ręcznie trzeba tę linię dopisać. Dodatek nie obsługuje połączenia
-  szyfrowanego (port 8883), trzeba podać zwykły port brokera, zwykle 1883.
+  ręcznie trzeba tę linię dopisać.
+- Supla Device for Linux: MQTT przez TLS (zwykle port 8883) do brokera
+  spoza SuplaOS, ustawiane przez Szyfrowanie MQTT w ustawieniach dodatku.
+  Pliki urządzeń dostają to przez `${MQTT_USE_SSL}` i `${MQTT_VERIFY_CA}`.
+  Formularz wpisuje je w nową sekcję `mqtt:`, a tę, którą wpisał wcześniej
+  (z `use_ssl: false`), zamienia przy najbliższej zmianie urządzenia.
 
 ## 0.18.3
 

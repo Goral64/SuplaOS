@@ -46,10 +46,23 @@ options:
   - key: SD4L_MQTT_PORT
     label: {en: MQTT port, pl: Port MQTT}
     help:
-      en: "Unencrypted connection only, usually 1883."
-      pl: "Tylko połączenie nieszyfrowane, zwykle 1883."
+      en: "Usually 1883, with TLS 8883."
+      pl: "Zwykle 1883, z TLS 8883."
     type: port
     default: "1883"
+    when: {not_installed: mosquitto}
+  - key: SD4L_MQTT_TLS
+    label: {en: MQTT encryption, pl: Szyfrowanie MQTT}
+    help:
+      en: "Put in the device files as ${MQTT_USE_SSL} and ${MQTT_VERIFY_CA}. With TLS the port is usually 8883; for a self-signed certificate choose TLS without checking it."
+      pl: "Wstawiane do plików urządzeń jako ${MQTT_USE_SSL} i ${MQTT_VERIFY_CA}. Z TLS port to zwykle 8883; dla certyfikatu z podpisem własnym wybierz TLS bez sprawdzania certyfikatu."
+    type: select
+    choices: ["off", "on", insecure]
+    choice_labels:
+      "off": {en: "No (plain)", pl: "Nie (zwykłe połączenie)"}
+      "on": {en: TLS, pl: TLS}
+      insecure: {en: "TLS without checking the certificate", pl: "TLS bez sprawdzania certyfikatu"}
+    default: "off"
     when: {not_installed: mosquitto}
   - key: SD4L_MQTT_USERNAME
     label: {en: MQTT user, pl: Użytkownik MQTT}

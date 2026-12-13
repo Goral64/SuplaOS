@@ -137,5 +137,11 @@ export const mqttSection = {
   port: '${MQTT_PORT}',
   username: '${MQTT_USERNAME}',
   password: '${MQTT_PASSWORD}',
-  use_ssl: false,
+  use_ssl: '${MQTT_USE_SSL}',
+  verify_ca: '${MQTT_VERIFY_CA}',
 }
+
+// The section the form added before the add-on had MQTT encryption: it
+// gets the new one.
+export const isOldMqttSection = (m) =>
+  JSON.stringify(m) === JSON.stringify({ ...mqttSection, use_ssl: false, verify_ca: undefined })

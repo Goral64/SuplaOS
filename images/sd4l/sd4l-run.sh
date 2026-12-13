@@ -4,18 +4,27 @@
 # log lines with [<name>].
 #
 # The files may hold ${SUPLA_SERVER}, ${SUPLA_EMAIL}, ${SUPLA_SECURITY_LEVEL},
-# ${MQTT_HOST}, ${MQTT_PORT}, ${MQTT_USERNAME}, ${MQTT_PASSWORD} and
-# ${SUPLAOS_HOSTNAME}, filled in from the environment. Other $ in them, e.g.
-# in commands, stay as they are.
+# ${MQTT_HOST}, ${MQTT_PORT}, ${MQTT_USERNAME}, ${MQTT_PASSWORD},
+# ${MQTT_USE_SSL}, ${MQTT_VERIFY_CA} and ${SUPLAOS_HOSTNAME}, filled in from
+# the environment. Other $ in them, e.g. in commands, stay as they are.
+#
+# MQTT_TLS gives use_ssl and verify_ca of the broker: off (plain), on (TLS,
+# the certificate checked with the system CAs) or insecure (TLS without the
+# check, e.g. for a self-signed certificate).
 #
 # A device keeps its GUID and AUTHKEY in /data/state/<name>: it runs there,
 # with the default state_files_path. Don't set state_files_path in the file.
 set -u
 
 data=${SD4L_DATA:-/data}
-vars='${SUPLA_SERVER} ${SUPLA_EMAIL} ${SUPLA_SECURITY_LEVEL} ${MQTT_HOST} ${MQTT_PORT} ${MQTT_USERNAME} ${MQTT_PASSWORD} ${SUPLAOS_HOSTNAME}'
+vars='${SUPLA_SERVER} ${SUPLA_EMAIL} ${SUPLA_SECURITY_LEVEL} ${MQTT_HOST} ${MQTT_PORT} ${MQTT_USERNAME} ${MQTT_PASSWORD} ${MQTT_USE_SSL} ${MQTT_VERIFY_CA} ${SUPLAOS_HOSTNAME}'
 run=/run/sd4l
 export SUPLA_SECURITY_LEVEL=${SUPLA_SECURITY_LEVEL:-0}
+case ${MQTT_TLS:-off} in
+  on) export MQTT_USE_SSL=true MQTT_VERIFY_CA=true ;;
+  insecure) export MQTT_USE_SSL=true MQTT_VERIFY_CA=false ;;
+  *) export MQTT_USE_SSL=false MQTT_VERIFY_CA=false ;;
+esac
 
 mkdir -p "$data/devices" "$data/scripts"
 # GUID, AUTHKEY and the filled in files only for root.

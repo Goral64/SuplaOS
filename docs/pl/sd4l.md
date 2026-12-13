@@ -77,9 +77,9 @@ obciążenie i temperatura procesora, są widoczne także z kontenera.
 
 W plikach urządzeń można użyć zmiennych, które dodatek uzupełnia przy
 starcie: `${SUPLA_SERVER}`, `${SUPLA_EMAIL}`, `${SUPLA_SECURITY_LEVEL}`,
-`${MQTT_HOST}`, `${MQTT_PORT}`, `${MQTT_USERNAME}`, `${MQTT_PASSWORD}`
-i `${SUPLAOS_HOSTNAME}`. Kanał z MQTT dodany formularzem sam dopisuje
-sekcję `mqtt:` z tymi zmiennymi. Inne znaki `$`, np. w poleceniach, zostają
+`${MQTT_HOST}`, `${MQTT_PORT}`, `${MQTT_USERNAME}`, `${MQTT_PASSWORD}`,
+`${MQTT_USE_SSL}`, `${MQTT_VERIFY_CA}` i `${SUPLAOS_HOSTNAME}`. Kanał
+z MQTT dodany formularzem sam dopisuje sekcję `mqtt:` z tymi zmiennymi. Inne znaki `$`, np. w poleceniach, zostają
 bez zmian.
 
 ## Numery kanałów
@@ -180,11 +180,18 @@ mqtt:
   port: ${MQTT_PORT}
   username: ${MQTT_USERNAME}
   password: ${MQTT_PASSWORD}
-  use_ssl: false
+  use_ssl: ${MQTT_USE_SSL}
+  verify_ca: ${MQTT_VERIFY_CA}
 ```
 
+`use_ssl` i `verify_ca` wynikają z ustawienia Szyfrowanie MQTT w dodatku
+(jest tylko dla brokera spoza SuplaOS, Mosquitto z SuplaOS łączy się bez
+szyfrowania). Przy TLS port to zwykle 8883. TLS bez sprawdzania
+certyfikatu jest dla brokera z certyfikatem z podpisem własnym.
+
 Sprawdź przy kanale MQTT czeka na jedną wiadomość: zachowaną (retained)
-albo pierwszą, która przyjdzie w ciągu 10 sekund.
+albo pierwszą, która przyjdzie w ciągu 10 sekund. Przy TLS bez
+sprawdzania certyfikatu Sprawdź nie działa, kanał w urządzeniu tak.
 
 ## Stan urządzenia
 

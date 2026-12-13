@@ -2,7 +2,7 @@ services:
   sd4l:
     container_name: ${COMPOSE_PROJECT_NAME}-sd4l
     # supla-device-linux, built from images/sd4l.
-    image: ${SD4L_IMAGE:-ghcr.io/goral64/sd4l:26.12-2}
+    image: ${SD4L_IMAGE:-ghcr.io/goral64/sd4l:26.12-3}
     restart: unless-stopped
     environment:
       TZ: ${TZ}
@@ -12,6 +12,7 @@ services:
       SUPLA_SECURITY_LEVEL: "0"
       MQTT_HOST: ${SD4L_MQTT_HOST:-}
       MQTT_PORT: ${SD4L_MQTT_PORT:-1883}
+      MQTT_TLS: ${SD4L_MQTT_TLS:-off}
       MQTT_USERNAME: ${SD4L_MQTT_USERNAME:-}
       MQTT_PASSWORD: ${SD4L_MQTT_PASSWORD:-}
     volumes:

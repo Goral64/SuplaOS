@@ -127,8 +127,12 @@ func sd4lSourceCommand(src map[string]any) ([]string, error) {
 		if src["sub_topics"] != nil {
 			return nil, errors.New("sources with sub_topics can't be checked here")
 		}
-		// One message: a retained one, or the first within 10 s.
-		return []string{"sh", "-c", `exec mosquitto_sub -h "$MQTT_HOST" -p "${MQTT_PORT:-1883}" ` +
+		// One message: a retained one, or the first within 10 s. With TLS
+		// the certificate is checked with the system CAs; mosquitto_sub
+		// can't do without that check.
+		return []string{"sh", "-c", `tls=; case "${MQTT_TLS:-off}" in on) tls=1 ;; ` +
+			`insecure) echo "TLS without checking the certificate can't be checked here" >&2; exit 1 ;; esac; ` +
+			`exec mosquitto_sub -h "$MQTT_HOST" -p "${MQTT_PORT:-1883}" ${tls:+--capath /etc/ssl/certs} ` +
 			`${MQTT_USERNAME:+-u "$MQTT_USERNAME"} ${MQTT_PASSWORD:+-P "$MQTT_PASSWORD"} -t "$1" -C 1 -W 10`,
 			"sh", str("state_topic")}, nil
 	case "HTTP":

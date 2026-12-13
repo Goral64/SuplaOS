@@ -6,7 +6,7 @@ import { api } from '../api'
 import { localError } from '../errors'
 import { ask } from './dialog'
 import {
-  channelTypes, commonFields, fieldValue, keyValue, mqttSection, newChannel, otherKeys, parserTypes, sourceTypes,
+  channelTypes, commonFields, fieldValue, isOldMqttSection, keyValue, mqttSection, newChannel, otherKeys, parserTypes, sourceTypes,
 } from './sd4l'
 
 // A form over the YAML of one sd4l device. Every change is made in the
@@ -54,6 +54,8 @@ function change(fn) {
   // A channel reading MQTT needs the broker of the add-on.
   const channels = doc.toJS()?.channels || []
   if (!doc.has('mqtt') && channels.some((c) => c?.source?.type === 'MQTT')) {
+    doc.set('mqtt', doc.createNode(mqttSection))
+  } else if (isOldMqttSection(doc.toJS()?.mqtt)) {
     doc.set('mqtt', doc.createNode(mqttSection))
   }
   emit('update:modelValue', doc.toString({ lineWidth: 0 }))

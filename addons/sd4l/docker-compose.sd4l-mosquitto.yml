@@ -4,6 +4,7 @@ services:
     environment:
       MQTT_HOST: mosquitto
       MQTT_PORT: "1883"
+      MQTT_TLS: "off"
       MQTT_USERNAME: ${MOSQUITTO_USERNAME}
       MQTT_PASSWORD: ${MOSQUITTO_PASSWORD}
     depends_on:
