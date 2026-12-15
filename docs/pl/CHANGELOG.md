@@ -2,7 +2,7 @@
 
 [In English](../../CHANGELOG.md)
 
-## Niewydane
+## 0.20.0
 
 - Anonimowe raporty, domyślnie wyłączone: raz dziennie, po kreatorze i po
   nieudanej operacji na dodatkach. Włącza się je w kreatorze albo w System,

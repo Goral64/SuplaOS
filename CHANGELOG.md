@@ -2,7 +2,7 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
-## Unreleased
+## 0.20.0
 
 - Anonymous reports, off by default: once a day, after the setup wizard and
   when an operation on add-ons fails. Turned on in the wizard or in System,
