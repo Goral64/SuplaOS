@@ -63,6 +63,7 @@ web:
 backup:
   service: supla-scripts-db
   command: [sh, -c, 'exec mariadb-dump --routines --user=suplascripts --password="$MYSQL_PASSWORD" suplascripts']
+  ready: [mariadb-admin, ping, --silent]
   file: supla-scripts-{time}.sql
   # As for Supla: tables and views go first, so none of a newer version is
   # left behind.

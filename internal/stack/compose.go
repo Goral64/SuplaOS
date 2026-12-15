@@ -202,9 +202,37 @@ func (s *Stack) Exec(service string, stdin io.Reader, stdout io.Writer, cmd ...s
 	return s.compose(stdin, stdout, append([]string{"exec", "-T", service}, cmd...)...)
 }
 
+// How long a dump waits for the database to answer, and how often it asks.
+var (
+	readyTimeout = 2 * time.Minute
+	readyPoll    = 2 * time.Second
+)
+
 // dump writes the database dump of an add-on to w.
 func (s *Stack) dump(a *addon.Addon, w io.Writer) error {
+	s.waitReady(a)
 	return s.compose(nil, w, append([]string{"exec", "-T", a.Backup.Service}, a.Backup.Command...)...)
+}
+
+// waitReady waits until the database of an add-on answers, when the
+// add-on tells how to ask; after the timeout the dump is tried anyway.
+func (s *Stack) waitReady(a *addon.Addon) {
+	if len(a.Backup.Ready) == 0 {
+		return
+	}
+	deadline := time.Now().Add(readyTimeout)
+	told := false
+	for {
+		err := s.compose(nil, io.Discard, append([]string{"exec", "-T", a.Backup.Service}, a.Backup.Ready...)...)
+		if err == nil || time.Now().After(deadline) {
+			return
+		}
+		if !told {
+			fmt.Fprintf(s.stderr(), "waiting for %s to answer\n", a.Backup.Service)
+			told = true
+		}
+		time.Sleep(readyPoll)
+	}
 }
 
 // Restore loads a backup of an add-on made by Backup. The current data is

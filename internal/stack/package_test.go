@@ -69,6 +69,9 @@ func TestUpgradePackage(t *testing.T) {
 		var calls []string
 		failed := false
 		s.composeHook = func(in io.Reader, out io.Writer, args ...string) error {
+			if slices.Contains(args, "ping") {
+				return nil // the database answers
+			}
 			call := strings.Join(args, " ")
 			if args[0] == "exec" {
 				call = "dump"
@@ -203,6 +206,9 @@ func TestUpgradePackageDatabase(t *testing.T) {
 		old := *s.State.Addons["supla"].Package
 		var calls []string
 		s.composeHook = func(in io.Reader, out io.Writer, args ...string) error {
+			if slices.Contains(args, "ping") {
+				return nil // the database answers
+			}
 			call := strings.Join(args, " ")
 			switch args[0] {
 			case "exec":

@@ -8,6 +8,9 @@
   nieudanej operacji na dodatkach. Włącza się je w kreatorze albo w System,
   gdzie panel pokazuje też dokładnie to, co wysyła. Szczegóły:
   [anonimowe raporty](reports.md).
+- Kopia bazy Supli albo SUPLA Scripts zaraz po starcie bazy (np. aktualizacja
+  Supli tuż po aktualizacji SuplaOS) padała z „Can't connect to local server”.
+  Teraz czeka do dwóch minut, aż baza odpowie.
 
 ## 0.19.0
 

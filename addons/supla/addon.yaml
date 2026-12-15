@@ -148,6 +148,7 @@ backup:
   service: supla-db
   dir: var/mysql
   command: [sh, -c, 'exec mariadb-dump --routines --user=supla --password="$MYSQL_PASSWORD" supla']
+  ready: [mariadb-admin, ping, --silent]
   file: supla-{time}.sql
   # Tables and views are dropped first, so none of a newer Cloud version is
   # left behind. Procedures stay: older dumps were made without them.

@@ -215,6 +215,10 @@ type Backup struct {
 	Command []string `yaml:"command"`
 	File    string   `yaml:"file"`
 	Restore []string `yaml:"restore"`
+	// Ready, when set, runs in Service and succeeds once the database
+	// answers: a dump waits for it, a database just (re)started refuses
+	// connections for a while.
+	Ready []string `yaml:"ready"`
 }
 
 // FullBackup tells how the data of the add-on goes into a full backup of

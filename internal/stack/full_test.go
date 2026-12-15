@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 )
 
 // fakeCompose answers docker compose in tests: database dumps and the
@@ -157,5 +158,46 @@ func TestFullBackupFormat(t *testing.T) {
 	}
 	if _, _, err := OpenFullBackup(strings.NewReader("not a backup"), ""); err == nil {
 		t.Error("garbage accepted")
+	}
+}
+
+// A dump waits until the database answers; after the timeout it is tried
+// anyway.
+func TestBackupWaitsForDatabase(t *testing.T) {
+	s := newStack(t)
+	must(t, s.Install("supla", nil))
+	poll, timeout := readyPoll, readyTimeout
+	readyPoll = time.Millisecond
+	t.Cleanup(func() { readyPoll, readyTimeout = poll, timeout })
+	var log bytes.Buffer
+	s.Stderr = &log
+	var pings, dumps, down int
+	s.composeHook = func(stdin io.Reader, stdout io.Writer, args ...string) error {
+		if slices.Contains(args, "ping") {
+			pings++
+			if pings <= down {
+				return errors.New("exit status 1")
+			}
+			return nil
+		}
+		if dumps++; pings <= down {
+			return errors.New("dump before the database answered")
+		}
+		io.WriteString(stdout, "-- dump\n")
+		return nil
+	}
+
+	down = 3
+	if _, err := s.Backup("supla"); err != nil {
+		t.Fatal(err)
+	}
+	if pings != 4 || dumps != 1 || !strings.Contains(log.String(), "waiting for supla-db") {
+		t.Errorf("pings %d, dumps %d, log %q", pings, dumps, log.String())
+	}
+
+	readyTimeout = 20 * time.Millisecond
+	pings, dumps, down = 0, 0, 1<<30
+	if _, err := s.Backup("supla"); err == nil || dumps != 1 {
+		t.Errorf("after the timeout: err %v, dumps %d", err, dumps)
 	}
 }
