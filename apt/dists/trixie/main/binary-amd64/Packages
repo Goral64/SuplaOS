@@ -1,27 +1,5 @@
 Package: suplaos
 Architecture: amd64
-Version: 0.18.0
-Priority: optional
-Section: admin
-Maintainer: Goral64 <goral64@gmail.com>
-Depends: docker.io, docker-cli, docker-compose, network-manager, wpasupplicant, dnsmasq-base, wireless-regdb, iw, avahi-daemon, cloud-guest-utils, e2fsprogs, ca-certificates, cifs-utils, nfs-common
-Recommends: firmware-iwlwifi, firmware-atheros, firmware-realtek
-Filename: pool/main/s/suplaos/suplaos_0.18.0_amd64.deb
-Size: 7487352
-MD5sum: 1c8e587607dc29fd400db0d41fd6c4a2
-SHA1: ae79c4bc9ba8714410c170a26911418d9f9da14d
-SHA256: 5ac79d6132c9dec510c0be1dd9a33f4c8a9defd551b52501d82fe2ce321eef5d
-SHA512: d08f24b17a61e2505ccc5c65df7340c6549a08e8b4fc943328f91e0e251b36ec40204d42b1499bb423836daf24425710110f5ca341ceca39b3c2acf5ce643d71
-Homepage: https://github.com/Goral64/SuplaOS
-Description: SuplaOS panel and add-ons
- Web panel and suplaos command of SuplaOS: your own Supla server with
- add-ons (Mosquitto, Zigbee2MQTT, zigbee2supla) on one device.
- .
- Part of the SuplaOS images, not meant for installing on an existing
- Debian system.
-
-Package: suplaos
-Architecture: amd64
 Version: 0.18.1
 Priority: optional
 Section: admin
@@ -100,6 +78,28 @@ MD5sum: a372419b6a2c0ad39c3e3e23c5a645ee
 SHA1: b5b07d141ccb6491d3cbae435561aeb0f0b49aa4
 SHA256: 7cab3fc4598babc8076270ddf1a9cbfe00ec5614803706970fe3a83882a79c96
 SHA512: c2c21b10c3e76c2d0aa01ace0f409a05718c4ffb6c03ef5606f53ef8e374f3ca30cb42e9a8c1b69e4297af8b47480adf254f61b236d7e1c5af2abecf4e692eed
+Homepage: https://github.com/Goral64/SuplaOS
+Description: SuplaOS panel and add-ons
+ Web panel and suplaos command of SuplaOS: your own Supla server with
+ add-ons (Mosquitto, Zigbee2MQTT, zigbee2supla) on one device.
+ .
+ Part of the SuplaOS images, not meant for installing on an existing
+ Debian system.
+
+Package: suplaos
+Architecture: amd64
+Version: 0.20.0
+Priority: optional
+Section: admin
+Maintainer: Goral64 <goral64@gmail.com>
+Depends: docker.io, docker-cli, docker-compose, network-manager, wpasupplicant, dnsmasq-base, wireless-regdb, iw, avahi-daemon, cloud-guest-utils, e2fsprogs, ca-certificates, cifs-utils, nfs-common
+Recommends: firmware-iwlwifi, firmware-atheros, firmware-realtek
+Filename: pool/main/s/suplaos/suplaos_0.20.0_amd64.deb
+Size: 7518388
+MD5sum: 392e697c468cd7932e2b39555195fe2a
+SHA1: 5c817c7e4bf9052990a4918e65c4e2a00bea659d
+SHA256: 51bf09cc8de27abf92c8a9c38035f315cb0fa5c8120a8434f896fb97b3037331
+SHA512: 34b4e7a95a7565c7526ca8040208b7ebad7049354358c2d9b36cdf6e62ea4deb8336dc2d928d08a1e6663c9c1d7d3a2d69713ceaf2d9843389102d4665d4d5f5
 Homepage: https://github.com/Goral64/SuplaOS
 Description: SuplaOS panel and add-ons
  Web panel and suplaos command of SuplaOS: your own Supla server with
