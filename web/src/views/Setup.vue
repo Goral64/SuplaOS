@@ -19,6 +19,8 @@ const timezones = ref([])
 const error = ref('')
 const busy = ref(false)
 const account = ref({ email: '', password: '', repeat: '' })
+// Anonymous reports, off unless ticked.
+const stats = ref(false)
 // Step 3 restores a full backup of another device instead.
 const restoreMode = ref(false)
 
@@ -50,6 +52,13 @@ function saveLanguage() {
 
 async function saveSystem() {
   await save({ timezone: timezone.value, hostname: hostname.value }, 3)
+  if (!error.value && stats.value) {
+    try {
+      await api('PUT', '/stats', { on: true })
+    } catch (e) {
+      error.value = e.message
+    }
+  }
   // Opened by the old .local name: move to the new one (log in again there).
   const here = window.location.hostname
   if (!error.value && here.endsWith('.local') && here !== hostname.value + '.local') {
@@ -107,6 +116,9 @@ async function done(path) {
         <label for="host">{{ $t('setup.hostname') }}</label>
         <input id="host" v-model="hostname" pattern="[a-z0-9]([a-z0-9-]*[a-z0-9])?" required>
         <div class="help">{{ $t('setup.hostnameHelp', { name: hostname }) }}</div>
+      </div>
+      <div class="field">
+        <label class="check"><input v-model="stats" type="checkbox"> {{ $t('setup.stats') }}</label>
       </div>
       <div class="row">
         <button type="button" @click="step = 1">{{ $t('common.back') }}</button>

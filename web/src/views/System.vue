@@ -11,6 +11,7 @@ import SshKeysCard from '../components/SshKeysCard.vue'
 import HotspotCard from '../components/HotspotCard.vue'
 import FanCard from '../components/FanCard.vue'
 import ReportCard from '../components/ReportCard.vue'
+import StatsCard from '../components/StatsCard.vue'
 
 // The part of the page shown, from the address: /system/general...
 const props = defineProps({ tab: { type: String, default: 'general' } })
@@ -114,6 +115,7 @@ const power = (action) => call(async () => {
       </div>
     </div>
     <ReportCard />
+    <StatsCard />
   </template>
 
   <template v-else-if="props.tab === 'network'">

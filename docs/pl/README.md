@@ -212,6 +212,13 @@ Pakiet `suplaos` z tego repozytorium jest częścią obrazów. Nie służy do
 instalowania na istniejącym Debianie: panel oczekuje konta `supla` i portów
 80 i 8443, a pakiet ciągnie Dockera z Debiana.
 
+## Anonimowe raporty
+
+Panel może raz dziennie i po nieudanej operacji na dodatkach wysłać mi krótki,
+anonimowy raport: wersja, sprzęt, które dodatki działają. Domyślnie jest to
+wyłączone, włącza się w kreatorze albo w System. Szczegóły:
+[anonimowe raporty](reports.md).
+
 ## Budowanie obrazu
 
 Potrzebny jest Docker.

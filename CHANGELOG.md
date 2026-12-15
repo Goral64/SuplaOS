@@ -2,6 +2,13 @@
 
 [Po polsku](docs/pl/CHANGELOG.md)
 
+## Unreleased
+
+- Anonymous reports, off by default: once a day, after the setup wizard and
+  when an operation on add-ons fails. Turned on in the wizard or in System,
+  where the panel also shows exactly what is sent. See
+  [anonymous reports](docs/reports.md).
+
 ## 0.19.0
 
 - Supla Device for Linux 26.12. MQTT in the device files now needs

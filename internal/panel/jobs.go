@@ -109,6 +109,8 @@ type jobs struct {
 	next    int
 	list    []*Job
 	running *Job
+	// failed is told about a job that failed, after it ended.
+	failed func(j *Job)
 }
 
 // errBusy is returned when another job is running.
@@ -137,6 +139,9 @@ func (js *jobs) start(title string, fn func(j *Job) error) (*Job, error) {
 		js.mu.Lock()
 		js.running = nil
 		js.mu.Unlock()
+		if err != nil && js.failed != nil {
+			js.failed(j)
+		}
 	}()
 	return j, nil
 }

@@ -1,0 +1,18 @@
+# Behind a reverse proxy with HTTPS. Only the proxy should reach the port.
+services:
+  reports:
+    build: .
+    container_name: suplaos-reports
+    restart: unless-stopped
+    ports:
+      - "${REPORTS_BIND:-127.0.0.1}:8091:8091"
+    environment:
+      REPORTS_PORT: "8091"
+    volumes:
+      - ./data:/data
+    # Nothing to gain from breaking in: no shell tools needed, no privileges, a small fence.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    pids_limit: 64

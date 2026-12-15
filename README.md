@@ -216,6 +216,13 @@ isn't meant for installing on an existing Debian system: the panel expects
 the `supla` account and ports 80 and 8443, and the package brings Docker
 from Debian.
 
+## Anonymous reports
+
+The panel can send me a short anonymous report once a day and when an
+operation on add-ons fails: version, hardware, which add-ons run. It's off
+until you turn it on in the wizard or in System. See
+[anonymous reports](docs/reports.md).
+
 ## Building the image
 
 You need Docker.

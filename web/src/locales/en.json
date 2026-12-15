@@ -56,7 +56,8 @@
     "done": "All set.",
     "restoreHint": "Moving from another SuplaOS device?",
     "restore": "Restore from a full backup",
-    "restoreIntro": "Choose a full backup of the other device. The add-ons and their data come back as they were there, the settings you just chose stay."
+    "restoreIntro": "Choose a full backup of the other device. The add-ons and their data come back as they were there, the settings you just chose stay.",
+    "stats": "Send anonymous reports (you can see what's in them and turn them off in System)"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -328,6 +329,16 @@
     "copy": "Copy to clipboard",
     "copied": "Copied",
     "check": "Read it before pasting, in case there's something you don't want to show."
+  },
+  "stats": {
+    "title": "Anonymous reports",
+    "intro": "Once a day, and when an operation on add-ons fails, SuplaOS can send a short report: version, hardware, which add-ons run, the number of Supla devices. It helps me see where SuplaOS runs and where it trips up. No e-mail, passwords, addresses or names. Off by default.",
+    "more": "What exactly is sent",
+    "on": "Send anonymous reports",
+    "show": "Show what is sent",
+    "hide": "Hide",
+    "newId": "New installation number",
+    "newIdConfirm": "Draw a new random number for this device? Reports sent so far won't be linked with the next ones."
   },
   "fan": {
     "title": "Fan",

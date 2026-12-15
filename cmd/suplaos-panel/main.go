@@ -46,6 +46,7 @@ func main() {
 	go s.WatchBackups()
 	go s.WatchFan()
 	go s.WatchMigration()
+	go s.WatchStats()
 	go func() {
 		if err := system.ApplyWifiCountry(); err != nil {
 			log.Printf("wifi country: %v", err)

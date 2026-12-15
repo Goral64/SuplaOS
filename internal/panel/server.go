@@ -48,6 +48,8 @@ type Settings struct {
 	// HotspotOff turns off the Wi-Fi network the device makes when it has
 	// none; only after the first run wizard.
 	HotspotOff bool `yaml:"hotspot_off,omitempty" json:"-"`
+	// Stats: anonymous reports, off until the owner turns them on.
+	Stats StatsSettings `yaml:"stats,omitempty" json:"-"`
 }
 
 type Server struct {
@@ -76,6 +78,7 @@ func New(cfg Config) *Server {
 	s.acme.Interfaces = s.webInterfaces
 	s.sessions.load(cfg.Sessions)
 	s.loadChecks()
+	s.jobs.failed = s.statsJobFailed
 	if data, err := os.ReadFile(cfg.Settings); err == nil {
 		if err := yaml.Unmarshal(data, &s.settings); err != nil {
 			log.Printf("%s: %v", cfg.Settings, err)
@@ -143,6 +146,8 @@ func (s *Server) Handler() http.Handler {
 
 	api("GET /api/system", s.getSystem)
 	api("GET /api/report", s.getReport)
+	api("GET /api/stats", s.getStats)
+	api("PUT /api/stats", s.putStats)
 	api("POST /api/system/{action}", s.power)
 	api("GET /api/settings", s.getSettingsAPI)
 	api("PUT /api/settings", s.putSettings)

@@ -56,7 +56,8 @@
     "done": "Gotowe.",
     "restoreHint": "Przenosisz się z innego urządzenia z SuplaOS?",
     "restore": "Przywróć z pełnej kopii",
-    "restoreIntro": "Wybierz pełną kopię tamtego urządzenia. Dodatki i ich dane wrócą takie, jak były tam, a ustawienia wybrane przed chwilą zostaną."
+    "restoreIntro": "Wybierz pełną kopię tamtego urządzenia. Dodatki i ich dane wrócą takie, jak były tam, a ustawienia wybrane przed chwilą zostaną.",
+    "stats": "Wysyłaj anonimowe raporty (podgląd i wyłączenie w System)"
   },
   "dashboard": {
     "title": "Pulpit",
@@ -328,6 +329,16 @@
     "copy": "Kopiuj do schowka",
     "copied": "Skopiowano",
     "check": "Przeczytaj go przed wklejeniem, czy nie ma tam czegoś, czego nie chcesz pokazywać."
+  },
+  "stats": {
+    "title": "Anonimowe raporty",
+    "intro": "Raz dziennie i po nieudanej operacji na dodatkach SuplaOS może wysłać krótki raport: wersja, sprzęt, które dodatki działają, liczba urządzeń Supli. Dzięki temu widzę, na czym SuplaOS działa i gdzie się potyka. Bez e-maila, haseł, adresów i nazw. Domyślnie wyłączone.",
+    "more": "Co dokładnie jest wysyłane",
+    "on": "Wysyłaj anonimowe raporty",
+    "show": "Pokaż, co wysyłam",
+    "hide": "Ukryj",
+    "newId": "Nowy numer instalacji",
+    "newIdConfirm": "Wylosować nowy numer tego urządzenia? Raporty wysłane do tej pory nie będą powiązane z następnymi."
   },
   "fan": {
     "title": "Wentylator",

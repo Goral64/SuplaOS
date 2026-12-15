@@ -171,6 +171,7 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
+	firstRun := req.SetupDone != nil && *req.SetupDone && !s.getSettings().SetupDone
 	err := s.saveSettings(func(st *Settings) {
 		if req.Lang != nil {
 			st.Lang = *req.Lang
@@ -182,6 +183,13 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		jsonError(w, http.StatusInternalServerError, err)
 		return
+	}
+	if firstRun {
+		go func() {
+			if err := s.sendStats("setup_done", nil); err != nil {
+				log.Printf("anonymous report: %v", err)
+			}
+		}()
 	}
 	s.getSettingsAPI(w, r)
 }

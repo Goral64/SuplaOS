@@ -2,6 +2,13 @@
 
 [In English](../../CHANGELOG.md)
 
+## Niewydane
+
+- Anonimowe raporty, domyślnie wyłączone: raz dziennie, po kreatorze i po
+  nieudanej operacji na dodatkach. Włącza się je w kreatorze albo w System,
+  gdzie panel pokazuje też dokładnie to, co wysyła. Szczegóły:
+  [anonimowe raporty](reports.md).
+
 ## 0.19.0
 
 - Supla Device for Linux 26.12. MQTT w plikach urządzeń wymaga teraz
