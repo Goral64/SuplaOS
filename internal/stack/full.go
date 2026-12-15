@@ -46,6 +46,10 @@ type Manifest struct {
 	Addresses []string `json:"addresses"`
 	Arch      string   `json:"arch"`
 	Addons    []string `json:"addons"`
+	// App is "supladroid" in a backup of SuplaDroid, with the version of
+	// its Supla Cloud; empty in those of SuplaOS.
+	App   string `json:"app,omitempty"`
+	Cloud string `json:"cloud,omitempty"`
 }
 
 // ExportOptions of a full backup. Without Password it is not encrypted.

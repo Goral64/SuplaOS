@@ -8,6 +8,9 @@
   when an operation on add-ons fails. Turned on in the wizard or in System,
   where the panel also shows exactly what is sent. See
   [anonymous reports](docs/reports.md).
+- A backup of SuplaDroid can be restored in the setup wizard or on the
+  Backups page: its Supla database is loaded, the rest stays. See
+  [full backup](docs/backup.md).
 - A backup of the Supla or SUPLA Scripts database right after the database
   started (e.g. an update of Supla just after an update of SuplaOS) failed
   with "Can't connect to local server". It now waits up to two minutes for

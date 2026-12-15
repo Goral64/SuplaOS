@@ -81,6 +81,19 @@ Nowe urządzenie może być innego rodzaju (Raspberry Pi po mini PC albo
 odwrotnie), kopia od tego nie zależy. Nie da się jej przywrócić na starszym
 SuplaOS niż ten, który ją zrobił: najpierw zaktualizuj.
 
+## Przeniesienie z SuplaDroid
+
+Kopię zrobioną w [SuplaDroid](https://github.com/Goral64/SuplaDroid)
+(`supladroid-....tar.gz`) przywraca się tak samo: w kreatorze albo na
+stronie Kopie. Bierze się z niej tylko bazę Supli, czyli konto, urządzenia,
+kanały i ich historię. Jeśli Supli jeszcze tu nie ma, zainstaluje się
+z nowymi hasłami, a jeśli jest, jej dane zostaną zastąpione (najpierw robi
+się ich kopia). Pozostałe dodatki i ustawienia urządzenia zostają bez zmian.
+
+Supla Cloud tutaj nie może być starszy niż w SuplaDroid, w razie czego
+najpierw zaktualizuj Suplę. Urządzenia mają zapisany adres telefonu, więc
+potem zmień w nich adres serwera.
+
 ## Przywracanie na tym samym urządzeniu
 
 Strona Kopie, Pełna kopia, Przywróć przy kopii na liście albo Wyślij kopię,

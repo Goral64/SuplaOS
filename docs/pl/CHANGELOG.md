@@ -8,6 +8,9 @@
   nieudanej operacji na dodatkach. Włącza się je w kreatorze albo w System,
   gdzie panel pokazuje też dokładnie to, co wysyła. Szczegóły:
   [anonimowe raporty](reports.md).
+- Kopię SuplaDroid można przywrócić w kreatorze albo na stronie Kopie:
+  wczytuje się jej baza Supli, reszta zostaje. Szczegóły:
+  [pełna kopia](backup.md).
 - Kopia bazy Supli albo SUPLA Scripts zaraz po starcie bazy (np. aktualizacja
   Supli tuż po aktualizacji SuplaOS) padała z „Can't connect to local server”.
   Teraz czeka do dwóch minut, aż baza odpowie.

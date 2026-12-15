@@ -54,7 +54,7 @@
     "passwordsDiffer": "The passwords differ.",
     "skip": "Skip",
     "done": "All set.",
-    "restoreHint": "Moving from another SuplaOS device?",
+    "restoreHint": "Moving from another SuplaOS device or from SuplaDroid?",
     "restore": "Restore from a full backup",
     "restoreIntro": "Choose a full backup of the other device. The add-ons and their data come back as they were there, the settings you just chose stay.",
     "stats": "Send anonymous reports (you can see what's in them and turn them off in System)"
@@ -252,7 +252,10 @@
     "noAddons": "none",
     "restoreConfirm": "{info}\n\nAll add-ons and their data on this device are replaced. A full backup of the current state is made first. Restore?",
     "restoreSetupConfirm": "{info}\n\nThe images of the add-ons are downloaded from the internet, it takes a few minutes. Restore?",
-    "setupIntro": "A file suplaos-....tar.gz or .tar.gz.age, made on the Backups page of the other device.",
+    "setupIntro": "A file suplaos-....tar.gz or .tar.gz.age, made on the Backups page of the other device, or supladroid-....tar.gz from SuplaDroid.",
+    "droidInfo": "Backup of SuplaDroid {version} from {date}, Supla Cloud {cloud}.",
+    "droidConfirm": "{info}\n\nOnly its Supla account and devices are taken. If Supla is installed here, its data is replaced (a backup of it is made first), otherwise Supla is installed. The other add-ons and the settings of this device stay. Restore?",
+    "droidRestored": "Restored. Supla devices still connect to the phone ({address}): change the server address in them to the address of this device.",
     "restored": "Restored. Supla devices connect to the server address they have: if it was the address of the old device, give this one the same address or change it in them."
   },
   "backups": {

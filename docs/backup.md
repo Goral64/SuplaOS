@@ -80,6 +80,20 @@ The new device may be another kind (a Raspberry Pi after a mini PC or the
 other way round), the backup doesn't depend on it. It can't be restored on
 an older SuplaOS than the one that made it: update first.
 
+## Moving from SuplaDroid
+
+A backup made in [SuplaDroid](https://github.com/Goral64/SuplaDroid)
+(`supladroid-....tar.gz`) can be restored the same way: in the setup wizard
+or on the Backups page. Only the Supla database is taken from it, that is
+the account, devices, channels and their history. If Supla isn't installed
+yet, it's installed with new passwords; if it is, its data is replaced and a
+backup of it is made first. Other add-ons and the settings of the device
+stay as they are.
+
+The Supla Cloud here can't be older than the one in SuplaDroid, update Supla
+first if it is. The devices still have the address of the phone, so change
+the server address in them afterwards.
+
 ## Restoring on the same device
 
 Backups page, Full backup, Restore next to a backup on the list, or Send a

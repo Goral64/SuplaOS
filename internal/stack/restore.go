@@ -40,6 +40,9 @@ func (s *Stack) CheckFullBackup(file string, opt ImportOptions) (*Manifest, erro
 	if err != nil {
 		return nil, err
 	}
+	if m.FromSuplaDroid() {
+		return m, s.checkSuplaDroid(tr, m)
+	}
 	if opt.Version != "" && m.Version != "" && versionNewer(m.Version, opt.Version) {
 		return nil, fmt.Errorf("the backup was made by SuplaOS %s, this is %s: update first", m.Version, opt.Version)
 	}
@@ -114,6 +117,9 @@ func (s *Stack) Import(file string, opt ImportOptions) error {
 	m, err := s.CheckFullBackup(file, opt)
 	if err != nil {
 		return err
+	}
+	if m.FromSuplaDroid() {
+		return s.importSuplaDroid(file, m, opt)
 	}
 	fmt.Fprintf(s.stdout(), "Backup of %s from %s, SuplaOS %s: %s\n", m.Hostname,
 		m.Created.Local().Format("2006-01-02 15:04"), m.Version, strings.Join(m.Addons, ", "))

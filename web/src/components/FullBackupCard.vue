@@ -74,16 +74,25 @@ function startRestore(b) {
 const restore = () => call('restore', async () => {
   const { name, password: pw } = restoring.value
   const m = await api('POST', '/system-backup/check', { name, password: pw })
-  const info = t('fullBackup.info', {
-    host: m.hostname, date: when(m.created), version: m.version || '?',
-    addons: m.addons.length ? m.addons.join(', ') : t('fullBackup.noAddons'),
-  })
-  const question = props.setup ? t('fullBackup.restoreSetupConfirm', { info }) : t('fullBackup.restoreConfirm', { info })
+  // SuplaDroid (Supla on a phone): only its Supla database is taken.
+  const droid = m.app === 'supladroid'
+  let question
+  if (droid) {
+    const info = t('fullBackup.droidInfo', { version: m.version || '?', date: when(m.created), cloud: m.cloud || '?' })
+    question = t('fullBackup.droidConfirm', { info })
+  } else {
+    const info = t('fullBackup.info', {
+      host: m.hostname, date: when(m.created), version: m.version || '?',
+      addons: m.addons.length ? m.addons.join(', ') : t('fullBackup.noAddons'),
+    })
+    question = props.setup ? t('fullBackup.restoreSetupConfirm', { info }) : t('fullBackup.restoreConfirm', { info })
+  }
   if (!(await ask(question, { ok: t('fullBackup.restore'), danger: !props.setup }))) return
   const result = await runJob('POST', '/system-backup/restore', { name, password: pw })
   if (result && result.state === 'done') {
     restoring.value = null
-    message.value = t('fullBackup.restored')
+    const address = (m.addresses || []).filter(Boolean).join(', ')
+    message.value = droid && address ? t('fullBackup.droidRestored', { address }) : t('fullBackup.restored')
     emit('restored')
   }
   await load()
