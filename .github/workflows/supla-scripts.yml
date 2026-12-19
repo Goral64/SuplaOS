@@ -12,6 +12,10 @@ on:
       version:
         description: Version to build, e.g. 4.6.3 (default the latest release)
         required: false
+      rebuild:
+        description: Build again even if the image exists (e.g. for a new PHP base image)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,12 +35,13 @@ jobs:
         id: check
         env:
           VERSION: ${{ inputs.version }}
+          REBUILD: ${{ inputs.rebuild }}
         run: |
           version="${VERSION:-$(gh api repos/fracz/supla-scripts/releases/latest -q .tag_name)}"
           version="${version#v}"
           current=$(sed -n "s|.*$IMAGE:\([0-9.]*\)}.*|\1|p" "$COMPOSE")
           built=false
-          docker manifest inspect "$IMAGE:$version" >/dev/null 2>&1 && built=true
+          [ "$REBUILD" = true ] || { docker manifest inspect "$IMAGE:$version" >/dev/null 2>&1 && built=true; }
           echo "supla-scripts $version (add-on: $current, image built: $built)"
           # The release archive is uploaded by hand and is sometimes missing
           # or late; the image cannot be built without it, try again tomorrow.
