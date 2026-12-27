@@ -245,6 +245,10 @@ z routera, więc `https://suplaos.local:8443` działa jak z prawdziwym
 urządzeniem. Każde uruchomienie zastępuje dysk maszyny świeżym
 obrazem.
 
+## Wsparcie
+
+Jeśli projekt Ci się przydał, możesz [postawić mi kawę](https://buycoffee.to/goral64).
+
 ## Licencja
 
 GPL-3.0, zobacz [LICENSE](../../LICENSE).

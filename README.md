@@ -247,6 +247,10 @@ name: `SUPLAOS_HYPERV_VM`) on the first external switch and starts it.
 Windows asks for admin rights. The VM gets its address from the router, so
 `https://suplaos.local:8443` works like with a real device. Every run replaces the VM disk with a fresh image.
 
+## Support
+
+If you find this project useful, you can [buy me a coffee](https://buycoffee.to/goral64).
+
 ## License
 
 GPL-3.0, see [LICENSE](LICENSE).
